@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [development]
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Authorize publication of the validated Pages artifact'
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -42,14 +48,36 @@ jobs:
           test -s Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md
           grep -F 'id="experiment"' index.html
           grep -F 'Teaching visualization only' index.html
-          grep -F 'Awaiting owner acceptance' index.html
+          grep -F 'CPU reference evaluator' index.html
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
           cp index.html _site/index.html
           cp assets/neural-network-lesson.mjs _site/assets/neural-network-lesson.mjs
           cp -R Documentation _site/Documentation
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          record = {
+              "schema": "neuralnetworks.pages-build.v1",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "sourceRef": os.environ["GITHUB_REF"],
+              "sourceSha": os.environ["GITHUB_SHA"],
+              "workflow": os.environ["GITHUB_WORKFLOW"],
+              "runId": os.environ["GITHUB_RUN_ID"],
+              "runNumber": os.environ["GITHUB_RUN_NUMBER"],
+              "runAttempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "runUrl": f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}',
+          }
+          Path("_site/build.json").write_text(
+              json.dumps(record, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/build.json
           test -s _site/Documentation/Architecture/ARCHITECTURE.md
 
       - name: Upload Pages artifact
@@ -58,7 +86,7 @@ jobs:
           path: _site
 
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
     needs: build
     permissions:
       pages: write
