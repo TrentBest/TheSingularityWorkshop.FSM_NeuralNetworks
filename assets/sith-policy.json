@@ -12,7 +12,7 @@
   ],
   "branch_count": 3,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-04T05:18:28Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47272872305",
-  "triggering_commit": "285173b74aac48787bf50b4cccba7a47e7bde430"
+  "evaluated_at": "2026-12-05T13:27:06Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47525065395",
+  "triggering_commit": "160adaeee48f156f90e771cb36f3618327803571"
 }
