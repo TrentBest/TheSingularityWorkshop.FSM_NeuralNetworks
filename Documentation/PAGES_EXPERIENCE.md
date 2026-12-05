@@ -15,6 +15,7 @@ The experience uses a compact lab-console layout:
 3. **Computation chamber:** inspect the graph and resulting values.
 4. **Lab notebook:** switch between architecture, evidence, and implementation boundaries.
 5. **Departure:** navigate to source, architecture records, the Workshop front door, and the StoryBuilder coordination request.
+6. **Shared handshake:** the visible `👐 JAZZ HANDS` signature links to the StoryBuilder Pages experience and is validated in the assembled Pages artifact.
 
 ## Evidence contract
 
