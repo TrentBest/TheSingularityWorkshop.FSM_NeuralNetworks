@@ -42,6 +42,7 @@ jobs:
           test -s tests/neural-network-lesson.test.mjs
           node --test tests/neural-network-lesson.test.mjs
           test -s README.md
+          test -s Documentation/PAGES_EXPERIENCE.md
           test -s Documentation/Architecture/ARCHITECTURE.md
           test -s Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
           test -s Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md
@@ -49,6 +50,7 @@ jobs:
           grep -F 'id="experiment"' index.html
           grep -F 'Teaching visualization only' index.html
           grep -F 'CPU reference evaluator' index.html
+          grep -F 'Neural Computation Lab' Documentation/PAGES_EXPERIENCE.md
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
           cp index.html _site/index.html
