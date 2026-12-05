@@ -50,6 +50,9 @@ jobs:
           grep -F 'id="experiment"' index.html
           grep -F 'Teaching visualization only' index.html
           grep -F 'CPU reference evaluator' index.html
+          grep -F 'data-jazz-hands="true"' index.html
+          grep -F 'JAZZ HANDS' index.html
+          grep -F 'https://trentbest.github.io/StoryBuilder/' index.html
           grep -F 'Neural Computation Lab' Documentation/PAGES_EXPERIENCE.md
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
@@ -79,6 +82,8 @@ jobs:
           PY
           touch _site/.nojekyll
           test -s _site/index.html
+          grep -F 'data-jazz-hands="true"' _site/index.html
+          grep -F 'JAZZ HANDS' _site/index.html
           test -s _site/build.json
           test -s _site/Documentation/Architecture/ARCHITECTURE.md
 
