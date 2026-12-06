@@ -17,13 +17,13 @@ public abstract class NeuralNode
     public string Id { get; }
     public int Width { get; }
     public abstract string OutputPort { get; }
-    internal abstract string? InputPort { get; }
+    internal abstract IReadOnlyList<string> InputPorts { get; }
 }
 
 public sealed class InputNode(string id, int width) : NeuralNode(id, width)
 {
     public override string OutputPort => "values";
-    internal override string? InputPort => null;
+    internal override IReadOnlyList<string> InputPorts => Array.Empty<string>();
 }
 
 public sealed class DenseNode : NeuralNode
@@ -48,7 +48,7 @@ public sealed class DenseNode : NeuralNode
 
     public int InputWidth { get; }
     public override string OutputPort => "pre-activation";
-    internal override string InputPort => "values";
+    internal override IReadOnlyList<string> InputPorts => ["values"];
     internal double Weight(int output, int input) => _weights[output * InputWidth + input];
     internal double Bias(int output) => _bias[output];
 }
@@ -57,6 +57,16 @@ public sealed class ReluNode(string id, int width) : NeuralNode(id, width)
 {
     public override string OutputPort => "values";
     internal override string InputPort => "values";
+}
+
+public sealed class AddNode : NeuralNode
+{
+    private static readonly string[] Ports = ["left", "right"];
+
+    public AddNode(string id, int width) : base(id, width) { }
+
+    public override string OutputPort => "values";
+    internal override IReadOnlyList<string> InputPorts => Ports;
 }
 
 public sealed record NeuralEdge(string SourceNodeId, string SourcePort, string TargetNodeId, string TargetPort);
@@ -78,7 +88,7 @@ public sealed class NeuralGraph
             throw new ArgumentException("Node ids must be unique.", nameof(nodes));
 
         var byId = nodeArray.ToDictionary(n => n.Id, StringComparer.Ordinal);
-        var incoming = new Dictionary<string, NeuralEdge>(StringComparer.Ordinal);
+        var incoming = new Dictionary<(string NodeId, string Port), NeuralEdge>();
         var outgoing = nodeArray.ToDictionary(n => n.Id, _ => new List<string>(), StringComparer.Ordinal);
         var indegree = nodeArray.ToDictionary(n => n.Id, _ => 0, StringComparer.Ordinal);
         var edgeKeys = new HashSet<string>(StringComparer.Ordinal);
@@ -90,12 +100,12 @@ public sealed class NeuralGraph
                 throw new ArgumentException("Every edge endpoint must identify a graph node.", nameof(edges));
             if (!string.Equals(edge.SourcePort, source.OutputPort, StringComparison.Ordinal))
                 throw new ArgumentException($"Unknown output port '{edge.SourcePort}' on '{source.Id}'.", nameof(edges));
-            if (!string.Equals(edge.TargetPort, target.InputPort, StringComparison.Ordinal))
+            if (!target.InputPorts.Contains(edge.TargetPort, StringComparer.Ordinal))
                 throw new ArgumentException($"Unknown input port '{edge.TargetPort}' on '{target.Id}'.", nameof(edges));
             var key = $"{edge.SourceNodeId}\0{edge.SourcePort}\0{edge.TargetNodeId}\0{edge.TargetPort}";
             if (!edgeKeys.Add(key)) throw new ArgumentException("Duplicate edges are not allowed.", nameof(edges));
-            if (!incoming.TryAdd(target.Id, edge))
-                throw new ArgumentException($"Node '{target.Id}' has more than one producer.", nameof(edges));
+            if (!incoming.TryAdd((target.Id, edge.TargetPort), edge))
+                throw new ArgumentException($"Input port '{edge.TargetPort}' on '{target.Id}' has more than one producer.", nameof(edges));
             if (source.Width != (target switch
                 {
                     DenseNode dense => dense.InputWidth,
@@ -108,10 +118,10 @@ public sealed class NeuralGraph
 
         foreach (var node in nodeArray)
         {
-            if (node is InputNode && incoming.ContainsKey(node.Id))
+            if (node is InputNode && incoming.Keys.Any(key => key.NodeId == node.Id))
                 throw new ArgumentException($"Input node '{node.Id}' cannot have an incoming edge.", nameof(edges));
-            if (node is not InputNode && !incoming.ContainsKey(node.Id))
-                throw new ArgumentException($"Operation node '{node.Id}' requires one input edge.", nameof(edges));
+            if (node is not InputNode && node.InputPorts.Any(port => !incoming.ContainsKey((node.Id, port))))
+                throw new ArgumentException($"Operation node '{node.Id}' is missing a required input edge.", nameof(edges));
         }
 
         var ready = new Queue<NeuralNode>(nodeArray.Where(n => indegree[n.Id] == 0));
@@ -136,7 +146,8 @@ public sealed class NeuralGraph
     public IReadOnlyList<NeuralEdge> Edges => _edges;
     internal IReadOnlyList<NeuralNode> ExecutionOrder => _executionOrder;
     internal IReadOnlyDictionary<string, NeuralEdge> Incoming =>
-        new ReadOnlyDictionary<string, NeuralEdge>(_edges.ToDictionary(e => e.TargetNodeId, StringComparer.Ordinal));
+        new ReadOnlyDictionary<(string NodeId, string Port), NeuralEdge>(
+            _edges.ToDictionary(e => (e.TargetNodeId, e.TargetPort)));
 }
 
 /// <summary>All dimensions are finite, explicit limits. No unlimited mode exists.</summary>
@@ -182,7 +193,7 @@ public sealed class NeuralValidationException(string message) : Exception(messag
 public sealed class NeuralNumericalFailureException(string message) : ArithmeticException(message) { }
 public sealed class NeuralBudgetExceededException(string message) : Exception(message) { }
 
-/// <summary>Deterministic binary64 CPU reference evaluator for Input, Dense, and ReLU DAGs.</summary>
+/// <summary>Deterministic binary64 CPU reference evaluator for Input, Dense, ReLU, and element-wise Add DAGs.</summary>
 public sealed class CpuReferenceEvaluator
 {
     public EvaluationResult Evaluate(
@@ -206,6 +217,7 @@ public sealed class CpuReferenceEvaluator
             {
                 DenseNode dense => checked((long)dense.InputWidth * dense.Width + dense.Width),
                 ReluNode relu => relu.Width,
+                AddNode add => add.Width,
                 _ => 0L
             };
             workOperations = checked(workOperations + nodeWork);
@@ -257,7 +269,7 @@ public sealed class CpuReferenceEvaluator
                     break;
                 case DenseNode dense:
                 {
-                    var edge = incoming[dense.Id];
+                    var edge = incoming[(dense.Id, "values")];
                     var source = valuesByNode[edge.SourceNodeId];
                     result = new double[dense.Width];
                     for (var output = 0; output < dense.Width; output++)
@@ -284,7 +296,7 @@ public sealed class CpuReferenceEvaluator
                 }
                 case ReluNode:
                 {
-                    var source = valuesByNode[incoming[node.Id].SourceNodeId];
+                    var source = valuesByNode[incoming[(node.Id, "values")].SourceNodeId];
                     result = new double[source.Length];
                     for (var i = 0; i < source.Length; i++)
                     {
@@ -295,6 +307,25 @@ public sealed class CpuReferenceEvaluator
                                 throw new NeuralBudgetExceededException("Execution time budget exceeded.");
                         }
                         result[i] = Math.Max(0d, source[i]);
+                    }
+                    break;
+                }
+                case AddNode:
+                {
+                    var left = valuesByNode[incoming[(node.Id, "left")].SourceNodeId];
+                    var right = valuesByNode[incoming[(node.Id, "right")].SourceNodeId];
+                    result = new double[node.Width];
+                    for (var i = 0; i < result.Length; i++)
+                    {
+                        if ((i & 1023) == 0)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            if (watch.Elapsed > budget.MaxDuration)
+                                throw new NeuralBudgetExceededException("Execution time budget exceeded.");
+                        }
+                        result[i] = left[i] + right[i];
+                        if (!double.IsFinite(result[i]))
+                            throw new NeuralNumericalFailureException($"Non-finite addition at node '{node.Id}', element {i}.");
                     }
                     break;
                 }
