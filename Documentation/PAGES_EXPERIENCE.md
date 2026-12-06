@@ -2,7 +2,7 @@
 
 **Status:** Implemented as a static, interactive teaching and inspection surface  
 **Owner:** FSM_NeuralNetworks  
-**Coordination:** [StoryBuilder issue #25](https://github.com/TrentBest/StoryBuilder/issues/25) · [shared cinematic contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) · [cinematic and navigation contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md)  
+**Coordination:** [StoryBuilder issue #25](https://github.com/TrentBest/StoryBuilder/issues/25) · [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) · [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md)  
 **Deployment:** Actions artifact build; CiAi reusable deployment requires explicit manual approval
 
 ## Visitor promise
