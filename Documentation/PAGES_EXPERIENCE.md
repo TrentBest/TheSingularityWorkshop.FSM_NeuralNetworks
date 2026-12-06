@@ -43,3 +43,13 @@ The experience supports keyboard-operated tabs, visible focus, semantic status a
 ## Deployment safety
 
 Pushes and pull requests build and validate the artifact. They do not deploy. Deployment is available only through `workflow_dispatch` on `development` with the explicit `deploy=true` input, and then uses the CiAi reusable deployment workflow. This repository does not publish NuGet packages or releases as part of Pages work.
+
+## Opening cinematic — signal to computation
+
+The destination now begins with a repository-specific arrival scene: two input values enter the documented Dense operation, intermediate values resolve, and the ReLU output is revealed before the visitor enters the interactive lab. The displayed values correspond to the fixed browser teaching fixture; the scene is an explanatory presentation, not a claim of a live .NET or GPU execution.
+
+Visitors can enter immediately, skip the intro, or replay it from the lab navigation. The source/evidence link and implementation-status rail are available in the opening scene. Motion is decorative, has a reduced-motion fallback, and no sound is required. The underlying workbench remains directly usable by keyboard and on narrow screens.
+
+**Sound direction:** a future optional original score/SFX cue may be authored through the Workshop sound toolchain. No sound asset or CreatorNetwork publication is claimed by this implementation. CreatorNetwork would be an optional downstream publication/discovery path for creator-approved finished assets, never a runtime dependency or rights validator.
+
+The Pages workflow validates the opening-scene marker and entry/skip/replay controls in both source and assembled artifact.
