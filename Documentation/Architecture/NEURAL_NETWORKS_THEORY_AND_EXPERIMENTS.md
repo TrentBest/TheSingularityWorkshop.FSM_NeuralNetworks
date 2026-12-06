@@ -1,6 +1,6 @@
 # Neural Networks — Theory, Models, and Experiments
 
-**Status:** Learning and design guide for the accepted NeuralNetworks MVP. The browser lesson remains an educational calculator; the .NET 10 CPU reference evaluator under `src/FsmNeuralNetworks` has passed exact-commit CI (14 tests at the verified evaluator commit). A deterministic joint-target proposal conformance fixture has since been added; its exact-head CI result is pending.
+**Status:** Learning and design guide for the accepted NeuralNetworks MVP. The browser lesson remains an educational calculator; the .NET 10 CPU reference evaluator under `src/FsmNeuralNetworks` has passed exact-commit CI (14 tests at the verified evaluator commit). A deterministic joint-target proposal fixture and graph fan-out conformance test are now verified together at exact code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0`: .NET 10 run [#13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702376961) passed 15 tests with zero warnings and errors.
 
 ## 1. The central idea: a parameterized function
 
@@ -151,7 +151,7 @@ Performance claims must separate model math from orchestration, validation, trac
 
 ## 10. Status and implementation boundary
 
-The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The initial .NET 10 CPU reference evaluator passed its dedicated exact-commit CI build and 14 tests. A deterministic joint-target proposal conformance fixture has since been added: it maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation; its exact-head .NET verification is still pending. GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims; the new workload remains pending its own exact-commit CI result.
+The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The initial .NET 10 CPU reference evaluator passed its dedicated exact-commit CI build and 14 tests. A deterministic joint-target proposal conformance fixture has since been added: it maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation; the joint-target proposal and fan-out tests passed at exact code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0` (15 tests, .NET run #13). GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims; the joint-target proposal workload and graph fan-out semantics are covered by the passing exact-head .NET run noted above.
 
 - [Architecture](ARCHITECTURE.md)
 - [MVP contract decisions](MVP_CONTRACT_DECISIONS.md)
