@@ -18,7 +18,7 @@ This decision is consistent with DataWarehouse's narrow role as a page-aligned d
 - **DataWarehouse:** storage allocation, shelves, slots, handles, liveness, dirty tracking, and storage lifetime.
 - **NeuralNetworks:** model/tensor semantics, parameter identity/versioning, graph execution semantics, state encoding definitions, and validation.
 - **GPU backend adapter:** device-specific texture/buffer allocation and binding, transfer/dispatch/synchronization, and capability reporting. It must expose device-resource lifetime through the agreed DataWarehouse integration seam rather than creating an invisible second owner.
-- **Foundry:** execution lifecycle, scheduling, cancellation, and outcomes.
+- **FSM_Execution:** execution lifecycle, scheduling, cancellation, and outcomes.
 - **FSM_COS:** composition of capabilities and security MicroBundles.
 - **Hermit:** goals, permissions, planning, and action authority.
 
@@ -83,7 +83,7 @@ The current DataShelf contract is not thread-safe for concurrent mutation of a s
 4. **GPU resource contract:** define integer texture format requirements, dimensions/strides, ownership, transfer/dirty semantics, synchronization, and disposal.
 5. **Conformance tests:** verify DataWarehouse handle/lifetime behavior, exact byte round-trips, mapping-version rejection, and CPU/GPU state agreement.
 6. **Measurement:** separately measure host storage access, packing/unpacking, transfer, dispatch, synchronization, and device-side state access on named hardware.
-7. **Consumer integration:** expose the bounded capability through Foundry; keep Hermit authority and FSM_COS composition boundaries intact.
+7. **Consumer integration:** expose the bounded capability through FSM_Execution; keep Hermit authority and FSM_COS composition boundaries intact.
 
 ## 7. Guardrails
 
@@ -124,7 +124,7 @@ A handle can locate metadata describing a tensor or region, but it does not impl
 
 ### Lifetime and scheduling rules
 
-- Foundry schedules work while preserving exclusive writable ownership of each shelf/region, or delegates coordination to a higher layer that explicitly owns shared mutation.
+- FSM_Execution schedules work while preserving exclusive writable ownership of each shelf/region, or delegates coordination to a higher layer that explicitly owns shared mutation.
 - DataWarehouse remains responsible for storage lifetime; backend adapters report completion before a device resource/region can be reused or disposed.
 - Do not dispose a shelf or invalidate its handles while CPU workers or GPU work can still access the corresponding data.
 - A DataHandle is not a lease and does not prevent reclamation. The current API returns refs whose lifetime is not bounded by a method call; callers must enforce worker quiescence before free/dispose.
@@ -149,7 +149,7 @@ This section makes the first DataWarehouse mapping concrete without pretending t
 | Tensor descriptor | Stable tensor ID; model-version ID; element type; rank; dimensions/strides descriptor; logical byte length; bulk-region reference; layout/version flags | Describes a tensor without embedding its payload |
 | Parameter descriptor | Stable parameter ID; owning model-version ID; tensor descriptor handle; trainability/role flags; parameter version | Parameter identity and association |
 | FSM state-map descriptor | Stable FSM ID; mapping version; state count; encoding policy (256-valid or sentinel-reserved); mapping-table reference | Governs interpretation of compact state bytes |
-| Work/partition descriptor | Stable work-partition ID; model-version ID; owned shelf/region references; read/write mode; completion generation | Lets Foundry schedule explicit ownership units |
+| Work/partition descriptor | Stable work-partition ID; model-version ID; owned shelf/region references; read/write mode; completion generation | Lets FSM_Execution schedule explicit ownership units |
 
 The table deliberately separates stable domain IDs from DataHandle values. Handles are short-lived, generation-checked locators into a particular DataWarehouse instance; they must not be serialized as durable model identity or treated as authorization.
 
@@ -179,7 +179,7 @@ The state-map descriptor must define:
 - a mapping version that changes whenever interpretation changes;
 - whether 255 is a valid index or a reserved invalid/uninitialized value;
 - behavior for unknown IDs, unknown mapping versions, and out-of-range bytes;
-- the page/region ownership unit used by Foundry so writable state updates do not race on one shelf/region.
+- the page/region ownership unit used by FSM_Execution so writable state updates do not race on one shelf/region.
 
 Do not put semantic state IDs directly into the byte field. The byte is a versioned local encoding. A state-map change must either migrate the stored bytes or reject them as belonging to an incompatible mapping; silently reinterpreting old bytes is invalid.
 
