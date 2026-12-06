@@ -180,7 +180,7 @@ Before execution, validation must establish unique stable node identities; known
 
 Every evaluation requires an enforceable finite budget. It may be supplied by the request or inherited from an explicitly configured evaluator policy. If neither supplies a complete enforceable budget, the request is rejected before execution. The policy must bound at least input elements, graph nodes/operations, intermediate/result memory, trace records or bytes, and execution time/cancellation observation. The selected values are configuration, not universal library constants; the evaluator must enforce them and return a budget-exceeded outcome when a limit is crossed. An unbounded/default-unlimited mode is not part of the MVP.
 
-A Foundry host may derive and pass an inference budget from its own run policy, but Foundry's workflow context JSON size limits are not neural-compute budgets and must not be reused as if they were. Foundry remains responsible for run lifecycle and scheduling; NeuralNetworks enforces the computation-specific limits within its evaluator/provider boundary.
+A FSM_Execution host may derive and pass an inference budget from its own run policy, but FSM_Execution's workflow context JSON size limits are not neural-compute budgets and must not be reused as if they were. FSM_Execution remains responsible for run lifecycle and scheduling; NeuralNetworks enforces the computation-specific limits within its evaluator/provider boundary.
 
 ### Numerical failure
 
