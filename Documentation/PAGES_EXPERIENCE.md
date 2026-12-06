@@ -7,6 +7,8 @@
 
 ## Visitor promise
 
+Owner-reviewed coordination details are maintained in the [Repository Experience Brief](Experience/EXPERIENCE_BRIEF.md).
+
 The Neural Computation Lab is a specialist Workshop instrument for inspecting the smallest useful neural computation. It is not a fictional institution, a second learning platform, or a claim that all neural capabilities are complete.
 
 The experience uses a compact lab-console layout:
@@ -21,9 +23,9 @@ The experience uses a compact lab-console layout:
 
 The browser module is teaching code for the documented two-input fixture. It is not the .NET evaluator and does not invoke a GPU backend or Hermit.
 
-The .NET CPU reference evaluator is implemented. The exact evaluator commit `efb2b9557c624484ab04e9e4c977e0b2a89c3956` has a successful .NET workflow run with 14 tests. The page links to that exact source commit and run. This is a specific verification record, not a claim that every current commit has been tested by that run.
+The .NET CPU reference evaluator is implemented. The exact evaluator commit `efb2b9557c624484ab04e9e4c977e0b2a89c3956` has a successful .NET workflow run with 14 tests. A later revision adds the joint-target proposal conformance fixture, but that added test coverage has not yet been verified by an exact-head .NET run. The page links to the exact evaluator commit and run; this is a specific verification record, not a claim that every current commit has been tested by it.
 
-The Pages workflow assembles `build.json` with repository, ref, exact source SHA, workflow run number, and run URL. The page reads this artifact metadata and displays its source identity. A successful Pages build proves only that the static experience and its checks were assembled successfully.
+The Pages workflow assembles `build.json` with repository, ref, exact source SHA, workflow run number, and run URL. The five-beat experience artifact passed for source revision `f17423715f6ac6cd43fbfc672556d976dc52a858` in [Pages run #47690866150](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47690866150); the deployment job was skipped. The page reads this artifact metadata and displays its source identity. A successful Pages build proves only that the static experience and its checks were assembled successfully.
 
 The Sith Policy workflow is tracked separately. A Pages artifact passing does not imply repository branch policy is passing.
 
