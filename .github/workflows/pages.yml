@@ -48,6 +48,11 @@ jobs:
           test -s Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md
           test -s Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md
           grep -F 'data-opening-cinematic="true"' index.html
+          grep -F 'data-cinematic-beat="arrival"' index.html
+          grep -F 'data-cinematic-beat="purpose"' index.html
+          grep -F 'data-cinematic-beat="composition"' index.html
+          grep -F 'data-cinematic-beat="proof"' index.html
+          grep -F 'data-cinematic-beat="handoff"' index.html
           grep -F 'FROM INPUT TO INTELLIGENCE.' index.html
           grep -F 'id="enterLab"' index.html
           grep -F 'id="skipArrival"' index.html
@@ -59,6 +64,10 @@ jobs:
           grep -F 'JAZZ HANDS' index.html
           grep -F 'https://trentbest.github.io/StoryBuilder/' index.html
           grep -F 'Neural Computation Lab' Documentation/PAGES_EXPERIENCE.md
+          grep -F 'Cinematic Pages Experience Contract' Documentation/PAGES_EXPERIENCE.md
+          grep -F 'Repository Cinematic and Navigation Contract' Documentation/PAGES_EXPERIENCE.md
+          grep -F 'Shared cinematic contract alignment' Documentation/PAGES_EXPERIENCE.md
+          grep -F 'CreatorNetwork' Documentation/PAGES_EXPERIENCE.md
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
           cp index.html _site/index.html
