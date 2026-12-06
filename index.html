@@ -24,12 +24,74 @@
     .tabs{display:flex;gap:7px;flex-wrap:wrap}.tab[aria-selected=true]{border-color:var(--cyan);background:#15334a;color:#fff}.tabpanels{min-height:0}.tabpage[hidden]{display:none}.cards{display:grid;gap:9px}.info{border:1px solid var(--line);border-radius:10px;padding:11px;background:#0a1524}.info h3{font-size:.82rem;margin:0 0 5px}.info p{font-size:.76rem;color:var(--muted);margin:0}.info .state{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--green);margin-bottom:4px}.info .state.future{color:var(--amber)}
     .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.7rem;padding:2px 4px}.footer nav{display:flex;gap:14px;flex-wrap:wrap}
     .jazz-hands{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #b98a36;border-radius:999px;background:#241b10cc;color:#ffd27d;text-decoration:none;font:700 .68rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 18px #d69b3022}.jazz-hands .hands{display:inline-block;font-size:1rem;animation:hands-spark 3.2s ease-in-out infinite;transform-origin:50% 70%}@keyframes hands-spark{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+
+    .arrival{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,3vh,30px);padding:clamp(18px,4vw,56px);overflow:auto;background:radial-gradient(ellipse at 50% 45%,#183b55 0,#0b1a2c 42%,#050a13 100%);isolation:isolate}
+    .arrival:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(#6bdff411 1px,transparent 1px),linear-gradient(90deg,#6bdff411 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+    .arrival-head,.arrival-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .arrival-brand{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .arrival-skip{border:1px solid #49627e;border-radius:999px;padding:9px 14px;background:#101d2dcc;color:var(--ink);cursor:pointer}
+    .arrival-core{width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:minmax(250px,.8fr) minmax(320px,1.2fr);align-items:center;gap:clamp(20px,5vw,72px)}
+    .arrival-copy .eyebrow{margin-bottom:12px}.arrival-copy h2{font-size:clamp(2.1rem,5.5vw,5rem);line-height:.98;letter-spacing:-.055em;margin:0;max-width:9ch}.arrival-copy p{max-width:44ch;color:#b8c9dd;font-size:clamp(.95rem,1.5vw,1.12rem);margin:22px 0}
+    .arrival-actions{display:flex;gap:10px;flex-wrap:wrap}.arrival-enter{border:1px solid #67e5f4;background:#12344a;color:#fff;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.arrival-enter:hover{background:#1b4a63}
+    .arrival-stage{position:relative;border:1px solid #35516c;border-radius:20px;min-height:330px;padding:20px;background:radial-gradient(ellipse at center,#18354f99,transparent 72%),#07111eaa;box-shadow:0 28px 100px #0008;overflow:hidden}
+    .arrival-stage svg{width:100%;height:auto;display:block;max-height:330px}
+    .arrival-stage .wire{stroke:#9d8aff;stroke-width:2;stroke-dasharray:7 8;fill:none;animation:signal-flow 2.4s linear infinite}
+    .arrival-stage .pulse{fill:#67e5f4;filter:drop-shadow(0 0 9px #67e5f4);animation:signal-pulse 3.6s ease-in-out infinite}
+    .arrival-stage .compute{fill:#142b45;stroke:#67e5f4;stroke-width:2}
+    .arrival-stage .activate{fill:#173d37;stroke:#83e6b8;stroke-width:2}
+    .arrival-stage text{font:12px ui-monospace,monospace;fill:#edf5ff}
+    .arrival-stage .stage-label{fill:#9aacc5;font-size:10px;letter-spacing:1px}
+    .arrival-caption{display:flex;justify-content:space-between;gap:12px;color:#9aacc5;font: .7rem ui-monospace,monospace;margin-top:12px;flex-wrap:wrap}
+    .arrival-trust{display:flex;gap:12px;flex-wrap:wrap;color:#b8c9dd;font-size:.72rem}
+    .arrival-trust span{border:1px solid #344a63;border-radius:999px;padding:6px 10px;background:#0a1524cc}
+    body.lab-entered .arrival{display:none}
+    .replay-arrival{border:0;background:transparent;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+    @keyframes signal-flow{to{stroke-dashoffset:-30}}
+    @keyframes signal-pulse{0%,12%{opacity:.25;transform:scale(.8)}42%,68%{opacity:1;transform:scale(1.2)}100%{opacity:.25;transform:scale(.8)}}
+    @media(max-width:760px){.arrival-core{grid-template-columns:1fr}.arrival-copy h2{max-width:12ch}.arrival-stage{min-height:240px}.arrival-stage svg{max-height:250px}.arrival{padding:16px}}
+    @media(prefers-reduced-motion:reduce){.arrival-stage .wire,.arrival-stage .pulse{animation:none!important}.arrival-stage .pulse{opacity:1;transform:none}}
+
     @media(max-width:980px){body{height:auto;min-height:100svh;overflow:auto}.shell{height:auto;min-height:100svh;grid-template-rows:auto auto auto auto}.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.workspace>.panel:last-child{grid-column:1/-1}.center{min-height:470px}}
     @media(max-width:620px){.shell{padding:8px}.mast{align-items:flex-start;flex-direction:column}.mastlinks{justify-content:flex-start}.statusbar{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.workspace>.panel:last-child{grid-column:auto}.center{min-height:440px}.footer{align-items:flex-start;flex-direction:column}.trace{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
+
+  <section class="arrival" id="arrival" data-opening-cinematic="true" aria-labelledby="arrivalTitle">
+    <div class="arrival-head">
+      <div class="arrival-brand">The Singularity Workshop · Neural Computation Lab</div>
+      <button class="arrival-skip" id="skipArrival" type="button">Skip intro · enter lab</button>
+    </div>
+    <div class="arrival-core">
+      <div class="arrival-copy">
+        <div class="eyebrow">A signal becomes computation</div>
+        <h2 id="arrivalTitle">FROM INPUT TO INTELLIGENCE.</h2>
+        <p>Two values enter. A bounded model transforms them. Every intermediate result remains inspectable. This is the Neural Computation Lab: a place to examine what a neural model actually computes—not take its output on faith.</p>
+        <div class="arrival-actions">
+          <button class="arrival-enter" id="enterLab" type="button">Enter the lab <span aria-hidden="true">→</span></button>
+          <a class="quiet-link" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/efb2b9557c624484ab04e9e4c977e0b2a89c3956">Inspect evaluator evidence</a>
+        </div>
+      </div>
+      <div class="arrival-stage" role="img" aria-label="Illustration of the documented two-input Dense and ReLU computation: inputs two and one produce dense values four and three, then outputs four and three.">
+        <svg viewBox="0 0 600 300" aria-hidden="true">
+          <path class="wire" d="M92 92 C180 92 170 130 258 130 S340 92 424 92 M92 208 C180 208 170 170 258 170 S340 208 424 208 M92 92 C180 92 170 170 258 170 M92 208 C180 208 170 130 258 130"/>
+          <circle class="pulse" cx="92" cy="92" r="6"/><circle class="pulse" cx="92" cy="208" r="6" style="animation-delay:1.1s"/>
+          <circle class="compute" cx="270" cy="130" r="34"/><circle class="compute" cx="270" cy="170" r="34"/>
+          <circle class="activate" cx="470" cy="130" r="34"/><circle class="activate" cx="470" cy="170" r="34"/>
+          <g text-anchor="middle"><text x="92" y="56">INPUT</text><text x="92" y="96">2</text><text x="92" y="212">1</text><text x="270" y="78" class="stage-label">DENSE</text><text x="270" y="134">4</text><text x="270" y="174">3</text><text x="470" y="78" class="stage-label">RELU</text><text x="470" y="134">4</text><text x="470" y="174">3</text><text x="470" y="238" class="stage-label">OUTPUT</text></g>
+          <path d="M306 130h120M306 170h120" stroke="#83e6b8" stroke-width="1.5" opacity=".7"/>
+          <text x="300" y="280" text-anchor="middle" class="stage-label">W · x + b  →  max(0, z)  ·  FIXTURE VALUES</text>
+        </svg>
+        <div class="arrival-caption"><span>01 / SIGNAL</span><span>02 / DENSE</span><span>03 / ACTIVATION</span></div>
+      </div>
+    </div>
+    <div class="arrival-foot">
+      <div class="arrival-trust"><span>CPU reference · implemented</span><span>GPU backend · not selected</span><span>14 evaluator tests · verified on cited revision</span></div>
+      <span class="arrival-brand">No sound required · reduced-motion ready</span>
+    </div>
+  </section>
+
   <main class="shell">
     <header class="mast">
       <div class="identity">
@@ -37,6 +99,7 @@
         <div><div class="eyebrow">The Singularity Workshop · Specialist Instrument</div><h1>NEURAL COMPUTATION LAB</h1><p>Inspectable models · bounded inference · evidence before acceleration</p></div>
       </div>
       <nav class="mastlinks" aria-label="Workshop navigation">
+        <button class="quiet-link replay-arrival" id="replayArrival" type="button">Replay arrival</button>
         <a class="quiet-link" href="https://trentbest.github.io/TheSingularityWorkshop.Workshop/">Workshop</a>
         <a class="quiet-link" href="https://github.com/TrentBest/StoryBuilder/issues/25">StoryBuilder coordination</a>
         <a class="quiet-link" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks">Source repository</a>
@@ -127,6 +190,13 @@
   <script type="module">
     import { evaluateDenseRelu } from "./assets/neural-network-lesson.mjs";
     const byId = id => document.getElementById(id);
+    const enterLab = () => { document.body.classList.add("lab-entered"); byId("x1").focus(); };
+    byId("enterLab").addEventListener("click", enterLab);
+    byId("skipArrival").addEventListener("click", enterLab);
+    byId("replayArrival").addEventListener("click", () => {
+      document.body.classList.remove("lab-entered");
+      byId("skipArrival").focus();
+    });
     const x1 = byId("x1"), x2 = byId("x2");
     const fmt = n => Number.isInteger(n) ? String(n) : Number(n.toPrecision(7)).toString();
     function calculate() {
