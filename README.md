@@ -9,7 +9,7 @@ GPU-first neural computation and educational experimentation for The Singularity
 
 ## 01 — Explore NeuralNetworks
 
-**[Enter the Neural Computation Lab](https://trentbest.github.io/TheSingularityWorkshop.FSM_NeuralNetworks/)** — experiment with the documented two-input/two-output Dense + ReLU fixture, inspect the model path, and review evidence and implementation boundaries. The browser lesson is an educational calculation, not the .NET evaluator, a GPU backend, or a live Hermit integration. See the [Pages experience contract](Documentation/PAGES_EXPERIENCE.md) and the [StoryBuilder coordination request](https://github.com/TrentBest/StoryBuilder/issues/25).
+**[Enter the Neural Computation Lab](https://trentbest.github.io/TheSingularityWorkshop.FSM_NeuralNetworks/)** — experiment with the documented two-input/two-output Dense + ReLU fixture, inspect the model path, and review evidence and implementation boundaries. The browser lesson is an educational calculation, not the .NET evaluator, a GPU backend, or a live Hermit integration. See the [Pages experience contract](Documentation/PAGES_EXPERIENCE.md), StoryBuilder's [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md), its [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md), and the [NeuralNetworks coordination request](https://github.com/TrentBest/StoryBuilder/issues/25).
 
 
 ## 1. Purpose and status
