@@ -1,6 +1,6 @@
 # Neural Networks — Theory, Models, and Experiments
 
-**Status:** Learning and design guide for the accepted NeuralNetworks MVP. The browser lesson remains an educational calculator; the .NET 10 CPU reference evaluator under `src/FsmNeuralNetworks` has passed exact-commit CI (11 tests at the verified evaluator commit). A deterministic planar-reach conformance workload has since been added; its own CI result is pending.
+**Status:** Learning and design guide for the accepted NeuralNetworks MVP. The browser lesson remains an educational calculator; the .NET 10 CPU reference evaluator under `src/FsmNeuralNetworks` has passed exact-commit CI (14 tests at the verified evaluator commit). A deterministic planar-reach conformance workload has since been added; its own CI result is pending.
 
 ## 1. The central idea: a parameterized function
 
@@ -151,7 +151,7 @@ Performance claims must separate model math from orchestration, validation, trac
 
 ## 10. Status and implementation boundary
 
-The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The first .NET 10 CPU reference evaluator has passed its dedicated exact-commit CI build and 11 tests. A deterministic planar-reach workload now exercises that same evaluator with two joint-error inputs and two kinematic target proposals. GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims; the new workload remains pending its own exact-commit CI result.
+The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The first .NET 10 CPU reference evaluator has passed its dedicated exact-commit CI build and 11 tests. A deterministic joint-target proposal conformance fixture has since been added: it maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation; its exact-head .NET verification is still pending. GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims; the new workload remains pending its own exact-commit CI result.
 
 - [Architecture](ARCHITECTURE.md)
 - [MVP contract decisions](MVP_CONTRACT_DECISIONS.md)
