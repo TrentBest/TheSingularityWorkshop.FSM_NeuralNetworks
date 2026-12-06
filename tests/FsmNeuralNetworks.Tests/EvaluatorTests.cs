@@ -56,6 +56,57 @@ public sealed class EvaluatorTests
     }
 
     [Fact]
+    public void SupportsMultiInputElementWiseAddAndRelu()
+    {
+        var graph = new NeuralGraph(
+            "merge-v1",
+            [
+                new InputNode("left-input", 2),
+                new InputNode("right-input", 2),
+                new AddNode("sum", 2),
+                new ReluNode("relu", 2)
+            ],
+            [
+                new NeuralEdge("left-input", "values", "sum", "left"),
+                new NeuralEdge("right-input", "values", "sum", "right"),
+                new NeuralEdge("sum", "values", "relu", "values")
+            ]);
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>>
+            {
+                ["left-input"] = new double[] { 2d, -3d },
+                ["right-input"] = new double[] { 3d, -4d }
+            },
+            Budget());
+
+        Assert.Equal(new[] { 5d, -7d }, result.Outputs["sum.values"]);
+        Assert.Equal(new[] { 5d, 0d }, result.Outputs["relu.values"]);
+    }
+
+    [Fact]
+    public void RejectsMissingRequiredAddInput()
+    {
+        Assert.Throws<ArgumentException>(() => new NeuralGraph(
+            "missing-add-port",
+            [new InputNode("input", 2), new AddNode("sum", 2)],
+            [new NeuralEdge("input", "values", "sum", "left")]));
+    }
+
+    [Fact]
+    public void RejectsMismatchedAddInputShape()
+    {
+        Assert.Throws<ArgumentException>(() => new NeuralGraph(
+            "bad-add-shape",
+            [new InputNode("left", 2), new InputNode("right", 1), new AddNode("sum", 2)],
+            [
+                new NeuralEdge("left", "values", "sum", "left"),
+                new NeuralEdge("right", "values", "sum", "right")
+            ]));
+    }
+
+    [Fact]
     public void TraceComesFromSameExecutionAndIsBounded()
     {
         var result = new CpuReferenceEvaluator().Evaluate(
