@@ -4,7 +4,7 @@
 **Owning repository:** `TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks`  
 **Primary interaction mode:** domain-specific instrument panel / inspectable node graph  
 **Coordinator:** StoryBuilder  
-**Status:** partial; static Pages artifact verified, public deployment not verified
+**Status:** partial; exact-head .NET tests and static Pages artifact verified, public deployment not verified
 
 ## Domain responsibility
 
@@ -28,14 +28,14 @@ The browser fixture is a teaching calculation. It does not load or invoke the .N
 
 - The .NET 10 library contains `NeuralGraph`, `InputNode`, `DenseNode`, `ReluNode`, `EvaluationBudget`, `CpuReferenceEvaluator`, bounded results, and optional bounded execution traces.
 - The initial evaluator revision `efb2b9557c624484ab04e9e4c977e0b2a89c3956` passed its exact-revision build and 14 tests: [GitHub Actions run #45781809556](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556).
-- The later source revision `f17423715f6ac6cd43fbfc672556d976dc52a858` adds a deterministic joint-target proposal conformance fixture. It maps consumer-derived shoulder/elbow error values through a small Dense graph, checks repeatability and trace order, and demonstrates a consumer-side clamp. It does not simulate a physical arm, solve inverse kinematics, model torque/force, or control a live rig. This later workload has not yet been verified by an exact-head .NET workflow run.
-- The Pages artifact for revision `f17423715f6ac6cd43fbfc672556d976dc52a858` passed [run #47690866150](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47690866150). The artifact was assembled and uploaded; its deployment job was skipped.
+- Code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0` adds the deterministic joint-target proposal fixture and a separate input fan-out test. Exact-head .NET run [#13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702376961) passed **15/15 tests**, with zero warnings and errors. The joint-target fixture maps consumer-derived shoulder/elbow error values through a small Dense graph, checks repeatability and trace order, and demonstrates a consumer-side clamp. The fan-out test verifies one input can feed two independent operations and expose both outputs. Neither test simulates a physical arm, solves inverse kinematics, models torque/force, or controls a live rig.
+- The Pages artifact passed for the subsequent documentation-aligned source revision `53b3773a8cd8e0687b72fe7c9b86c325570565ae` in [run #67](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702469789). The artifact was assembled and uploaded; its deployment job was skipped.
 
 ## Explicit boundaries
 
 - No GPU backend, training/optimizer, recurrent/stateful evaluator, model zoo, or live Hermit controller is implemented.
 - No imported Unity armature or per-joint FSM array is claimed.
-- The joint-target proposal fixture is a conformance example for the existing evaluator, not a physical simulation or a complete embodied-control solution.
+- The joint-target proposal fixture is a conformance example for the existing evaluator, not a physical simulation or a complete embodied-control solution. The separate fan-out test proves a basic DAG branching case, not graph merging or recurrent execution.
 - DataWarehouse remains the intended storage foundation; NeuralNetworks does not own a competing general-purpose memory manager.
 - StoryBuilder owns the shared roster, destination identity, and visitor continuity. NeuralNetworks owns its technical content, instrument metaphor, browser demonstration, and source evidence.
 - No public Pages deployment or canonical live route is verified. The CiAi deployment path remains manual and gated.
