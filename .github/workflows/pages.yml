@@ -47,6 +47,11 @@ jobs:
           test -s Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
           test -s Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md
           test -s Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md
+          grep -F 'data-opening-cinematic="true"' index.html
+          grep -F 'FROM INPUT TO INTELLIGENCE.' index.html
+          grep -F 'id="enterLab"' index.html
+          grep -F 'id="skipArrival"' index.html
+          grep -F 'id="replayArrival"' index.html
           grep -F 'id="experiment"' index.html
           grep -F 'Teaching visualization only' index.html
           grep -F 'CPU reference evaluator' index.html
@@ -82,6 +87,8 @@ jobs:
           PY
           touch _site/.nojekyll
           test -s _site/index.html
+          grep -F 'data-opening-cinematic="true"' _site/index.html
+          grep -F 'FROM INPUT TO INTELLIGENCE.' _site/index.html
           grep -F 'data-jazz-hands="true"' _site/index.html
           grep -F 'JAZZ HANDS' _site/index.html
           test -s _site/build.json
