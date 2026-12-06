@@ -104,6 +104,14 @@ At minimum, validation should establish:
 - Cycles or recurrent structures are either explicitly supported or rejected; they must not be accidentally accepted by an acyclic evaluator.
 - Parameter mutation has defined ownership and synchronization behavior.
 
+### Current CPU reference operation profile
+
+The current .NET CPU reference implementation supports `Input`, `Dense`, `ReLU`, and element-wise `Add`. The original accepted MVP was Input/Dense/ReLU; Add is a later additive extension that makes multi-input graph merging executable.
+
+`AddNode` has two named input ports (`left`, `right`) and one `values` output. Both input tensors must match the node's fixed width; no broadcasting or implicit conversion occurs. Graph validation requires exactly one producer for every required port. The evaluator performs deterministic element-wise addition, accounts for its work in the finite budget, checks numerical finiteness, and can include the merged tensor in its bounded execution trace.
+
+Fan-out and fan-in are now both covered by tests. This does not imply arbitrary graph mutation, broadcasting, dynamic shapes, recurrent edges, or stateful execution. The graph remains a validated stateless DAG.
+
 The first educational model can be a small feed-forward network. Recurrent networks, dynamic graphs, convolutional models, attention, and model import formats remain future scope until a concrete experiment requires them.
 
 Fixed and trainable parameters should be distinguishable in the model semantics even if the first inference implementation treats all parameters as read-only.
