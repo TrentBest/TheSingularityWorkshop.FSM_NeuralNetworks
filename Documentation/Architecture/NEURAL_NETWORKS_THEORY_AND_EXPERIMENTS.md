@@ -63,10 +63,12 @@ The same fixture should be used by the browser lesson, CPU reference evaluator, 
 
 A layered feed-forward network is a useful first model, but neural computation is more naturally described as a directed graph:
 
-- Nodes are operations such as Input, Dense, and ReLU.
+- Nodes are operations such as Input, Dense, ReLU, and element-wise Add.
 - Ports define named inputs and outputs, including shape and element type.
 - Edges connect one node's output port to another node's input port.
 - A valid first-slice graph is acyclic and can be evaluated in topological order.
+
+The current CPU reference includes a binary element-wise Add operation. For equal-width inputs (a) and (b), it computes (c_i = a_i + b_i) for each index. Its named `left` and `right` ports make a true two-producer merge explicit; both inputs must match the declared width, and broadcasting is not inferred. The output port is `values`. The operation participates in the same finite work, memory, cancellation, and trace budgets as Dense and ReLU.
 
 A layer list is one convenient way to author a subset of graphs. A graph representation leaves room for branching, merging, normalization, and other operations without redefining the whole model format. Cycles and recurrent state are deliberately outside the first DAG evaluator; they require explicit temporal semantics.
 
@@ -151,7 +153,7 @@ Performance claims must separate model math from orchestration, validation, trac
 
 ## 10. Status and implementation boundary
 
-The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The initial .NET 10 CPU reference evaluator passed its dedicated exact-commit CI build and 14 tests. A deterministic joint-target proposal conformance fixture has since been added: it maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation; the joint-target proposal and fan-out tests passed at exact code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0` (15 tests, .NET run #13). GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims; the joint-target proposal workload and graph fan-out semantics are covered by the passing exact-head .NET run noted above.
+The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The initial .NET 10 CPU reference evaluator passed its dedicated exact-commit CI build and 14 tests. The later additive graph-merge implementation is verified at code checkpoint `fc8b3942555601a2380068a4537616a6e277182d`: .NET 10 run [#18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed 18 tests with zero build warnings and errors. A deterministic joint-target proposal conformance fixture has since been added: it maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation; the joint-target proposal and fan-out tests passed at exact code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0` (15 tests, .NET run #13). GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims; the joint-target proposal workload and graph fan-out semantics are covered by the passing exact-head .NET run noted above.
 
 - [Architecture](ARCHITECTURE.md)
 - [MVP contract decisions](MVP_CONTRACT_DECISIONS.md)
@@ -200,7 +202,7 @@ A sensible first learned task is a bounded reach-and-touch experiment on a small
 
 ### Workload implications for the evaluator
 
-The first embodied-control conformance fixture is intentionally small: a two-joint error-to-target proposal graph receives consumer-derived shoulder/elbow error values and emits two numerical target proposals through a Dense operation. It is reach-oriented test data, not an inverse-kinematics solver or a physical two-link simulation. The test repeats identical input to prove stateless determinism, inspects the evaluator trace, and demonstrates consumer-side clamping to a maximum target step. The clamp is outside NeuralNetworks; the graph does not know joint limits and does not claim torque, force, actuator activation, contact, or physical success. This workload exercises the same evaluator as the educational fixture. Later work should add a larger batched workload only when its observation/action semantics and cost model are explicit. It does not justify changing the logical tensor model or weakening the CPU reference contract.
+The embodied-control conformance fixture is intentionally small: a two-joint error-to-target proposal graph receives consumer-derived shoulder/elbow error values and emits two numerical target proposals through a Dense operation. It is reach-oriented test data, not an inverse-kinematics solver or a physical two-link simulation. The test repeats identical input to prove stateless determinism, inspects the evaluator trace, and demonstrates consumer-side clamping to a maximum target step. The clamp is outside NeuralNetworks; the graph does not know joint limits and does not claim torque, force, actuator activation, contact, or physical success. This workload exercises the same evaluator as the educational fixture. Later work should add a larger batched workload only when its observation/action semantics and cost model are explicit. It does not justify changing the logical tensor model or weakening the CPU reference contract.
 
 Keep these costs separate in benchmarks: graph validation, inference arithmetic, allocations, trace capture, controller/FSM orchestration, sensor adaptation, and any future device transfer. Recurrent or stateful neural execution remains a separate contract; joint FSM state must not be smuggled into the current acyclic graph evaluator.
 
