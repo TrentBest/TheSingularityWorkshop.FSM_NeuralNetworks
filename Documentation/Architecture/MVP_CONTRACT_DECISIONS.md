@@ -208,6 +208,22 @@ The motor-control target is a second conformance and benchmark workload, not a s
 
 Recurrent networks, feedback edges, hidden state, temporal windows, and state carry-over are **not** part of this accepted stateless DAG implementation. They require a separate contract covering at least state ownership and lifetime, sequence/batch semantics, reset behavior, deterministic replay, concurrency/isolation, bounded memory/work, cancellation, and trace representation. Do not smuggle recurrence into the DAG evaluator or treat an ordinary input/output loop in a consumer as an internal recurrent graph.
 
+
+## 10. Post-acceptance extension: multi-input element-wise addition
+
+The original accepted MVP operation set above remains the historical baseline: Input, Dense, and ReLU. The implementation has since been extended additively with `AddNode` to make graph merging executable without changing the stateless DAG or binary64 reference semantics.
+
+- `AddNode` declares two required input ports, `left` and `right`, and one output port, `values`.
+- Both inputs must have the same fixed width as the node. Broadcasting and implicit shape conversion are not supported.
+- Each required input port must have exactly one producer. A missing port, duplicate producer, unknown port, or shape mismatch is rejected during graph construction.
+- The operation computes element-wise addition in index order and rejects non-finite results as a numerical failure.
+- Addition contributes its output width to the evaluator's bounded work estimate and uses the same intermediate-memory, cancellation, duration, and optional trace budgets as other operations.
+- The graph may now express both fan-out (one producer feeding independent consumers) and fan-in (two producers feeding one Add node), while remaining acyclic and stateless.
+
+Exact code checkpoint `fc8b3942555601a2380068a4537616a6e277182d` passed .NET 10 run [#18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594): 18/18 tests, zero build warnings, and zero build errors. Coverage includes successful Add → ReLU evaluation, trace inspection of the merged tensor, missing-port rejection, and shape-mismatch rejection.
+
+This is an additive pre-publication implementation extension, not a parallel API-version family. The original acceptance fixture and its semantics remain intact; no NuGet publication, release, or `master` change is implied.
+
 ## Deferred evidence items
 
 These are intentionally not selected by this record:
