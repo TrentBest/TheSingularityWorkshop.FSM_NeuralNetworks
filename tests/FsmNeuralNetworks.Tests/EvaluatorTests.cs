@@ -32,6 +32,30 @@ public sealed class EvaluatorTests
     }
 
     [Fact]
+    public void SupportsBranchingFromOneInputToIndependentOperations()
+    {
+        var graph = new NeuralGraph(
+            "branching-v1",
+            [
+                new InputNode("input", 2),
+                new DenseNode("dense-branch", 2, 1, [2d, 3d], [1d]),
+                new ReluNode("relu-branch", 2)
+            ],
+            [
+                new NeuralEdge("input", "values", "dense-branch", "values"),
+                new NeuralEdge("input", "values", "relu-branch", "values")
+            ]);
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { 2d, -1d } },
+            Budget());
+
+        Assert.Equal(new[] { 2d }, result.Outputs["dense-branch.pre-activation"]);
+        Assert.Equal(new[] { 2d, 0d }, result.Outputs["relu-branch.values"]);
+    }
+
+    [Fact]
     public void TraceComesFromSameExecutionAndIsBounded()
     {
         var result = new CpuReferenceEvaluator().Evaluate(
