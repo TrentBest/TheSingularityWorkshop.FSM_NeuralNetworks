@@ -145,7 +145,7 @@ public sealed class NeuralGraph
     public IReadOnlyList<NeuralNode> Nodes => _nodes;
     public IReadOnlyList<NeuralEdge> Edges => _edges;
     internal IReadOnlyList<NeuralNode> ExecutionOrder => _executionOrder;
-    internal IReadOnlyDictionary<string, NeuralEdge> Incoming =>
+    internal IReadOnlyDictionary<(string NodeId, string Port), NeuralEdge> Incoming =>
         new ReadOnlyDictionary<(string NodeId, string Port), NeuralEdge>(
             _edges.ToDictionary(e => (e.TargetNodeId, e.TargetPort)));
 }
