@@ -19,10 +19,10 @@ The Pages experience is a compact Neural Computation Lab rather than a generic d
 1. **Arrival:** two input signals enter a neural computation instrument.
 2. **Purpose:** explain bounded, inspectable inference and the separation between inference and training.
 3. **Composition:** show the intended Workshop neighborhood while preserving ownership: NeuralNetworks computes; FSM_COS composes; FSM_Execution owns workflow lifecycle; Hermit owns goals, permissions, and action authority.
-4. **Proof:** expose the browser Dense + ReLU teaching fixture and link to the .NET evaluator's exact-revision evidence.
+4. **Proof:** expose the browser Dense + ReLU teaching calculator, a static source-backed Add merge example, and exact-revision .NET evaluator evidence.
 5. **Handoff:** let visitors adjust the browser fixture and inspect architecture, evidence, and boundaries.
 
-The browser fixture is a teaching calculation. It does not load or invoke the .NET assembly, the .NET-only Add operation, a GPU backend, Hermit, Gestures, or Physics.
+The browser Dense + ReLU fixture is a teaching calculation. The notebook's Add merge example is static and sourced from the .NET conformance test; neither browser element loads or invokes the .NET assembly. No GPU backend, Hermit, Gestures, or Physics integration is invoked.
 
 ## Implemented and verified evidence
 
