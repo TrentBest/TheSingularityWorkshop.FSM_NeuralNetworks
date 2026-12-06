@@ -47,6 +47,8 @@ jobs:
           test -s Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
           test -s Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md
           test -s Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md
+          grep -F 'FSM_Execution' README.md
+          if grep -R -n -E 'Foundry|FSM_Foundry' README.md Documentation/Architecture; then echo 'Legacy execution-owner terminology remains.'; exit 1; fi
           grep -F 'data-opening-cinematic="true"' index.html
           grep -F 'data-cinematic-beat="arrival"' index.html
           grep -F 'data-cinematic-beat="purpose"' index.html
@@ -107,6 +109,7 @@ jobs:
           grep -F 'JAZZ HANDS' _site/index.html
           test -s _site/build.json
           test -s _site/Documentation/Architecture/ARCHITECTURE.md
+          if grep -R -n -E 'Foundry|FSM_Foundry' _site/Documentation/Architecture; then echo 'Legacy execution-owner terminology remains in artifact.'; exit 1; fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
