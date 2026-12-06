@@ -79,9 +79,10 @@ public sealed class EvaluatorTests
                 ["left-input"] = new double[] { 2d, -3d },
                 ["right-input"] = new double[] { 3d, -4d }
             },
-            Budget());
+            Budget(),
+            captureTrace: true);
 
-        Assert.Equal(new[] { 5d, -7d }, result.Outputs["sum.values"]);
+        Assert.Equal(new[] { 5d, -7d }, result.Trace.Single(trace => trace.NodeId == "sum").Values);
         Assert.Equal(new[] { 5d, 0d }, result.Outputs["relu.values"]);
     }
 
