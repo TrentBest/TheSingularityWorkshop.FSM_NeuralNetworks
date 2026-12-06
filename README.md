@@ -44,7 +44,7 @@ ReLU([4, 3])   = [4, 3]
 
 The expected output is `[4, 3]`. This fixture is intended to become the shared CPU, trace, and future backend-conformance example.
 
-The current graph implementation also supports explicit two-input merging through `AddNode(left, right)`. It requires equal-width tensors, rejects missing or mismatched ports, and computes element-wise addition. The browser lesson remains the separate fixed Dense + ReLU teaching fixture; it does not yet demonstrate the .NET Add operation.
+The current graph implementation also supports explicit two-input merging through `AddNode(left, right)`. It requires equal-width tensors, rejects missing or mismatched ports, and computes element-wise addition. The browser lesson remains the separate fixed Dense + ReLU teaching calculator; the notebook includes a static .NET-backed Add example but does not execute the .NET Add operation.
 
 Current exact code checkpoint [`fc8b3942`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/fc8b3942555601a2380068a4537616a6e277182d) passed [.NET run #18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594): **18/18 tests**, zero build warnings, zero build errors.
 
