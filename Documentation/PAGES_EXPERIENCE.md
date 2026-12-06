@@ -2,7 +2,7 @@
 
 **Status:** Implemented as a static, interactive teaching and inspection surface  
 **Owner:** FSM_NeuralNetworks  
-**Coordination:** [StoryBuilder issue #25](https://github.com/TrentBest/StoryBuilder/issues/25)  
+**Coordination:** [StoryBuilder issue #25](https://github.com/TrentBest/StoryBuilder/issues/25) · [shared cinematic contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) · [cinematic and navigation contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md)  
 **Deployment:** Actions artifact build; CiAi reusable deployment requires explicit manual approval
 
 ## Visitor promise
@@ -53,3 +53,22 @@ Visitors can enter immediately, skip the intro, or replay it from the lab naviga
 **Sound direction:** a future optional original score/SFX cue may be authored through the Workshop sound toolchain. No sound asset or CreatorNetwork publication is claimed by this implementation. CreatorNetwork would be an optional downstream publication/discovery path for creator-approved finished assets, never a runtime dependency or rights validator.
 
 The Pages workflow validates the opening-scene marker and entry/skip/replay controls in both source and assembled artifact.
+
+
+## Shared cinematic contract alignment
+
+The arrival now expresses StoryBuilder's five shared beats in a repository-specific instrument-panel / node-graph mode:
+
+1. **Arrival:** identify the Neural Computation Lab and its Workshop role.
+2. **Purpose:** explain bounded, inspectable neural computation.
+3. **Composition:** distinguish NeuralNetworks' computation authority from FSM_COS composition, FSM_Execution lifecycle, and Hermit's goals/permissions. These are intended architectural neighbors; no end-to-end runtime integration is claimed.
+4. **Proof:** show the documented Dense + ReLU fixture and link to the exact .NET evaluator evidence.
+5. **Handoff:** invite the visitor into the editable browser fixture and evidence notebook.
+
+This destination deliberately does not use the shared FPS or point-and-click RPG controls. A neural model is best introduced through a domain-specific instrument panel and inspectable graph. The opening is immediately skippable and replayable; all essential information is visible without sound. It does not force a 20–45 second wait or autoplay media.
+
+StoryBuilder owns the shared destination register and is still validating the minimum versioned destination/beat declaration. NeuralNetworks does not invent a competing local schema or assign itself a canonical destination ID. The current roster does not yet list NeuralNetworks; the owner has requested that StoryBuilder review this destination for a roster entry.
+
+## Audio and media boundary
+
+No audio asset, sound-authoring engine, or browser playback integration is currently part of this destination. CreatorNetwork's current role is optional creator-selected publication, provenance, and delivery of finalized media; its source does not implement music composition, audio editing, encoding, or playback. The proposed SingularitySFX implementation home is not yet an established repository/engine. Experiences owns authored instrument and cue intent; a future audio engine would own DSP/sample generation; the browser or application host owns user-initiated playback. Any later sound must preserve mute, volume, silent, reduced-motion, attribution, and rights boundaries. No CreatorNetwork runtime dependency is planned.
