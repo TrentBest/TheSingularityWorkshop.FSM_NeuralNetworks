@@ -32,7 +32,7 @@
     .arrival-skip{border:1px solid #49627e;border-radius:999px;padding:9px 14px;background:#101d2dcc;color:var(--ink);cursor:pointer}
     .arrival-core{width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:minmax(250px,.8fr) minmax(320px,1.2fr);align-items:center;gap:clamp(20px,5vw,72px)}
     .arrival-copy .eyebrow{margin-bottom:12px}.arrival-copy h2{font-size:clamp(2.1rem,5.5vw,5rem);line-height:.98;letter-spacing:-.055em;margin:0;max-width:9ch}.arrival-copy p{max-width:44ch;color:#b8c9dd;font-size:clamp(.95rem,1.5vw,1.12rem);margin:22px 0}
-    .arrival-actions{display:flex;gap:10px;flex-wrap:wrap}.arrival-enter{border:1px solid #67e5f4;background:#12344a;color:#fff;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.arrival-enter:hover{background:#1b4a63}
+    .arrival-actions{display:flex;gap:10px;flex-wrap:wrap}.arrival-beats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(1080px,100%);margin:0 auto}.arrival-beats article{min-width:0;border:1px solid #344a63;border-radius:10px;padding:10px;background:#0a1524cc}.arrival-beats b{display:block;color:#67e5f4;font:700 .65rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.arrival-beats p{margin:5px 0 0;color:#b8c9dd;font-size:.72rem;line-height:1.45}.arrival-enter{border:1px solid #67e5f4;background:#12344a;color:#fff;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.arrival-enter:hover{background:#1b4a63}
     .arrival-stage{position:relative;border:1px solid #35516c;border-radius:20px;min-height:330px;padding:20px;background:radial-gradient(ellipse at center,#18354f99,transparent 72%),#07111eaa;box-shadow:0 28px 100px #0008;overflow:hidden}
     .arrival-stage svg{width:100%;height:auto;display:block;max-height:330px}
     .arrival-stage .wire{stroke:#9d8aff;stroke-width:2;stroke-dasharray:7 8;fill:none;animation:signal-flow 2.4s linear infinite}
@@ -48,7 +48,7 @@
     .replay-arrival{border:0;background:transparent;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
     @keyframes signal-flow{to{stroke-dashoffset:-30}}
     @keyframes signal-pulse{0%,12%{opacity:.25;transform:scale(.8)}42%,68%{opacity:1;transform:scale(1.2)}100%{opacity:.25;transform:scale(.8)}}
-    @media(max-width:760px){.arrival-core{grid-template-columns:1fr}.arrival-copy h2{max-width:12ch}.arrival-stage{min-height:240px}.arrival-stage svg{max-height:250px}.arrival{padding:16px}}
+    @media(max-width:760px){.arrival-core{grid-template-columns:1fr}.arrival-beats{grid-template-columns:repeat(2,minmax(0,1fr))}.arrival-copy h2{max-width:12ch}.arrival-stage{min-height:240px}.arrival-stage svg{max-height:250px}.arrival{padding:16px}}
     @media(prefers-reduced-motion:reduce){.arrival-stage .wire,.arrival-stage .pulse{animation:none!important}.arrival-stage .pulse{opacity:1;transform:none}}
 
     @media(max-width:980px){body{height:auto;min-height:100svh;overflow:auto}.shell{height:auto;min-height:100svh;grid-template-rows:auto auto auto auto}.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.workspace>.panel:last-child{grid-column:1/-1}.center{min-height:470px}}
@@ -85,6 +85,13 @@
         </svg>
         <div class="arrival-caption"><span>01 / SIGNAL</span><span>02 / DENSE</span><span>03 / ACTIVATION</span></div>
       </div>
+    </div>
+    <div class="arrival-beats" aria-label="Five-beat introduction">
+      <article data-cinematic-beat="arrival"><b>01 · Arrival</b><p>Enter the Neural Computation Lab, the Workshop's instrument for inspectable neural computation.</p></article>
+      <article data-cinematic-beat="purpose"><b>02 · Purpose</b><p>Turn declared model inputs and parameters into bounded, inspectable results.</p></article>
+      <article data-cinematic-beat="composition"><b>03 · Composition</b><p>NeuralNetworks owns computation. FSM_COS and FSM_Execution are intended composition and execution neighbors; Hermit retains goals and authority. This is an architecture map, not a live integration claim.</p></article>
+      <article data-cinematic-beat="proof"><b>04 · Proof</b><p>The Dense + ReLU teaching fixture resolves [2, 1] to [4, 3]. The .NET reference evaluator has 14 passing tests on its cited revision.</p></article>
+      <article data-cinematic-beat="handoff"><b>05 · Handoff</b><p>Take control of the fixture, inspect its evidence, and examine what remains outside the implementation.</p></article>
     </div>
     <div class="arrival-foot">
       <div class="arrival-trust"><span>CPU reference · implemented</span><span>GPU backend · not selected</span><span>14 evaluator tests · verified on cited revision</span></div>
