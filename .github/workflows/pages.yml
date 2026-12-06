@@ -97,6 +97,11 @@ jobs:
           touch _site/.nojekyll
           test -s _site/index.html
           grep -F 'data-opening-cinematic="true"' _site/index.html
+          grep -F 'data-cinematic-beat="arrival"' _site/index.html
+          grep -F 'data-cinematic-beat="purpose"' _site/index.html
+          grep -F 'data-cinematic-beat="composition"' _site/index.html
+          grep -F 'data-cinematic-beat="proof"' _site/index.html
+          grep -F 'data-cinematic-beat="handoff"' _site/index.html
           grep -F 'FROM INPUT TO INTELLIGENCE.' _site/index.html
           grep -F 'data-jazz-hands="true"' _site/index.html
           grep -F 'JAZZ HANDS' _site/index.html
