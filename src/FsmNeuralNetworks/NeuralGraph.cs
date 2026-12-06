@@ -56,7 +56,7 @@ public sealed class DenseNode : NeuralNode
 public sealed class ReluNode(string id, int width) : NeuralNode(id, width)
 {
     public override string OutputPort => "values";
-    internal override string InputPort => "values";
+    internal override IReadOnlyList<string> InputPorts => ["values"];
 }
 
 public sealed class AddNode : NeuralNode
