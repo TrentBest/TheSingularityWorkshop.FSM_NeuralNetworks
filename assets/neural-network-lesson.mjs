@@ -18,3 +18,32 @@ export function evaluateDenseRelu(input1, input2) {
     output: Object.freeze(dense.map(value => Math.max(0, value)))
   });
 }
+
+/**
+ * Browser-only teaching calculation for comparing common activation functions.
+ * This is deliberately separate from the .NET CPU reference evaluator.
+ */
+export function evaluateActivations(values) {
+  if (!Array.isArray(values) || !values.every(Number.isFinite)) {
+    throw new RangeError("Activation inputs must be a finite numeric array.");
+  }
+
+  const sigmoid = values.map(value => {
+    if (value >= 0) {
+      const exp = Math.exp(-value);
+      return 1 / (1 + exp);
+    }
+    const exp = Math.exp(value);
+    return exp / (1 + exp);
+  });
+  const tanh = values.map(value => Math.tanh(value));
+
+  if (![...sigmoid, ...tanh].every(Number.isFinite)) {
+    throw new RangeError("Activation produced a non-finite value.");
+  }
+
+  return Object.freeze({
+    sigmoid: Object.freeze(sigmoid),
+    tanh: Object.freeze(tanh)
+  });
+}
