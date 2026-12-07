@@ -106,10 +106,12 @@ public sealed class EvaluatorTests
             new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { -1d, 0d, 1d } },
             Budget());
 
-        Assert.Equal(new[] { 1d / (1d + Math.Exp(1d)), 0.5d, 1d / (1d + Math.Exp(-1d)) },
-            result.Outputs["sigmoid.values"], precision: 14);
-        Assert.Equal(new[] { Math.Tanh(-1d), 0d, Math.Tanh(1d) },
-            result.Outputs["tanh.values"], precision: 14);
+        Assert.Equal(1d / (1d + Math.Exp(1d)), result.Outputs["sigmoid.values"][0], 14);
+        Assert.Equal(0.5d, result.Outputs["sigmoid.values"][1], 14);
+        Assert.Equal(1d / (1d + Math.Exp(-1d)), result.Outputs["sigmoid.values"][2], 14);
+        Assert.Equal(Math.Tanh(-1d), result.Outputs["tanh.values"][0], 14);
+        Assert.Equal(0d, result.Outputs["tanh.values"][1], 14);
+        Assert.Equal(Math.Tanh(1d), result.Outputs["tanh.values"][2], 14);
     }
 
     [Fact]
