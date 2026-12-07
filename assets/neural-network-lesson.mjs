@@ -47,3 +47,25 @@ export function evaluateActivations(values) {
     tanh: Object.freeze(tanh)
   });
 }
+
+/**
+ * Browser-only max-shifted Softmax teaching calculation.
+ * It is intentionally separate from the .NET CPU reference evaluator.
+ */
+export function evaluateSoftmax(values) {
+  if (!Array.isArray(values) || values.length === 0 || !values.every(Number.isFinite)) {
+    throw new RangeError("Softmax logits must be a non-empty finite numeric array.");
+  }
+
+  const maximum = values.reduce((current, value) => Math.max(current, value), Number.NEGATIVE_INFINITY);
+  const exponentials = values.map(value => Math.exp(value - maximum));
+  const denominator = exponentials.reduce((sum, value) => sum + value, 0);
+  if (!Number.isFinite(denominator) || denominator <= 0) {
+    throw new RangeError("Softmax normalization must have a finite positive denominator.");
+  }
+  const probabilities = exponentials.map(value => value / denominator);
+  if (!probabilities.every(Number.isFinite)) {
+    throw new RangeError("Softmax produced a non-finite probability.");
+  }
+  return Object.freeze(probabilities);
+}
