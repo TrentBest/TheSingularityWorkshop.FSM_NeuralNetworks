@@ -63,7 +63,9 @@ jobs:
           grep -F 'id="activationLensTitle"' index.html
           grep -F 'id="activationSigmoid"' index.html
           grep -F 'id="activationTanh"' index.html
+          grep -F 'id="activationSoftmax"' index.html
           grep -F 'evaluateActivations' assets/neural-network-lesson.mjs
+          grep -F 'evaluateSoftmax' assets/neural-network-lesson.mjs
           grep -F 'Teaching visualization only' index.html
           grep -F 'CPU reference evaluator' index.html
           grep -F 'data-jazz-hands="true"' index.html
