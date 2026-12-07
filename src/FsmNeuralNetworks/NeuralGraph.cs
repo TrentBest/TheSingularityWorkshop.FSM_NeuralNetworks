@@ -73,6 +73,13 @@ public sealed class TanhNode(string id, int width) : NeuralNode(id, width)
     internal override IReadOnlyList<string> InputPorts => ["values"];
 }
 
+/// <summary>Numerically stable softmax over one fixed-width vector.</summary>
+public sealed class SoftmaxNode(string id, int width) : NeuralNode(id, width)
+{
+    public override string OutputPort => "values";
+    internal override IReadOnlyList<string> InputPorts => ["values"];
+}
+
 public sealed class AddNode : NeuralNode
 {
     private static readonly string[] Ports = ["left", "right"];
@@ -207,7 +214,7 @@ public sealed class NeuralValidationException(string message) : Exception(messag
 public sealed class NeuralNumericalFailureException(string message) : ArithmeticException(message) { }
 public sealed class NeuralBudgetExceededException(string message) : Exception(message) { }
 
-/// <summary>Deterministic binary64 CPU reference evaluator for Input, Dense, ReLU, Sigmoid, Tanh, and Add DAGs.</summary>
+/// <summary>Deterministic binary64 CPU reference evaluator for Input, Dense, ReLU, Sigmoid, Tanh, Softmax, and Add DAGs.</summary>
 public sealed class CpuReferenceEvaluator
 {
     public EvaluationResult Evaluate(
@@ -233,6 +240,7 @@ public sealed class CpuReferenceEvaluator
                 ReluNode relu => relu.Width,
                 SigmoidNode sigmoid => sigmoid.Width,
                 TanhNode tanh => tanh.Width,
+                SoftmaxNode softmax => checked(3L * softmax.Width),
                 AddNode add => add.Width,
                 _ => 0L
             };
@@ -367,6 +375,52 @@ public sealed class CpuReferenceEvaluator
                                 throw new NeuralBudgetExceededException("Execution time budget exceeded.");
                         }
                         result[i] = Math.Tanh(source[i]);
+                    }
+                    break;
+                }
+                case SoftmaxNode:
+                {
+                    var source = valuesByNode[incoming[(node.Id, "values")].SourceNodeId];
+                    result = new double[source.Length];
+
+                    // Subtract the maximum logit before exponentiation. Every exponent is in [0, 1],
+                    // preventing overflow even when finite logits are near the binary64 limits.
+                    var maximum = double.NegativeInfinity;
+                    for (var i = 0; i < source.Length; i++)
+                    {
+                        if ((i & 1023) == 0)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            if (watch.Elapsed > budget.MaxDuration)
+                                throw new NeuralBudgetExceededException("Execution time budget exceeded.");
+                        }
+                        maximum = Math.Max(maximum, source[i]);
+                    }
+
+                    var denominator = 0d;
+                    for (var i = 0; i < source.Length; i++)
+                    {
+                        if ((i & 1023) == 0)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            if (watch.Elapsed > budget.MaxDuration)
+                                throw new NeuralBudgetExceededException("Execution time budget exceeded.");
+                        }
+                        result[i] = Math.Exp(source[i] - maximum);
+                        denominator += result[i];
+                    }
+
+                    if (!double.IsFinite(denominator) || denominator <= 0d)
+                        throw new NeuralNumericalFailureException($"Invalid softmax normalization at node '{node.Id}'.");
+                    for (var i = 0; i < result.Length; i++)
+                    {
+                        if ((i & 1023) == 0)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            if (watch.Elapsed > budget.MaxDuration)
+                                throw new NeuralBudgetExceededException("Execution time budget exceeded.");
+                        }
+                        result[i] /= denominator;
                     }
                     break;
                 }
