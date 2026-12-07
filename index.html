@@ -146,6 +146,15 @@
             <article><span>Dense node · z₂</span><strong id="z2">3</strong></article>
             <article><span>ReLU output · y</span><strong id="y">[4, 3]</strong></article>
           </div>
+          <section class="activation-lens" aria-labelledby="activationLensTitle">
+            <div class="label" id="activationLensTitle">Activation lens · same Dense values, different functions</div>
+            <div class="trace" aria-live="polite">
+              <article><span>ReLU</span><strong id="activationRelu">[4, 3]</strong></article>
+              <article><span>Sigmoid</span><strong id="activationSigmoid">[0.982, 0.953]</strong></article>
+              <article><span>Tanh</span><strong id="activationTanh">[0.999, 0.995]</strong></article>
+            </div>
+            <p class="notice">Browser-side teaching comparison only. These values are calculated by the separate JavaScript fixture; they do not execute the .NET nodes.</p>
+          </section>
           <p class="notice">Teaching visualization only. This browser fixture is not the .NET evaluator, a GPU backend, or a live Hermit integration.</p>
         </div>
       </section>
@@ -196,7 +205,7 @@
     </footer>
   </main>
   <script type="module">
-    import { evaluateDenseRelu } from "./assets/neural-network-lesson.mjs";
+    import { evaluateDenseRelu, evaluateActivations } from "./assets/neural-network-lesson.mjs";
     const byId = id => document.getElementById(id);
     const enterLab = () => { document.body.classList.add("lab-entered"); byId("x1").focus(); };
     byId("enterLab").addEventListener("click", enterLab);
@@ -212,6 +221,7 @@
       if (x1.value.trim() === "" || x2.value.trim() === "") {
         byId("inputStatus").textContent = "Enter two finite numbers.";
         byId("z1").textContent = byId("z2").textContent = byId("y").textContent = "—";
+        byId("activationRelu").textContent = byId("activationSigmoid").textContent = byId("activationTanh").textContent = "—";
         return;
       }
       try {
@@ -219,7 +229,11 @@
         byId("z1").textContent = fmt(result.dense[0]);
         byId("z2").textContent = fmt(result.dense[1]);
         byId("y").textContent = "[ " + result.output.map(fmt).join(", ") + " ]";
-        byId("inputStatus").textContent = "Calculated from the fixed Dense parameters.";
+        const activations = evaluateActivations(result.dense);
+        byId("activationRelu").textContent = "[ " + result.output.map(fmt).join(", ") + " ]";
+        byId("activationSigmoid").textContent = "[ " + activations.sigmoid.map(fmt).join(", ") + " ]";
+        byId("activationTanh").textContent = "[ " + activations.tanh.map(fmt).join(", ") + " ]";
+        byId("inputStatus").textContent = "Calculated from the fixed Dense parameters; activation lens compares three functions.";
       } catch {
         byId("inputStatus").textContent = "Inputs and intermediate values must remain finite.";
         byId("z1").textContent = byId("z2").textContent = byId("y").textContent = "—";
