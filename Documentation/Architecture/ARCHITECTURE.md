@@ -106,7 +106,9 @@ At minimum, validation should establish:
 
 ### Current CPU reference operation profile
 
-The current .NET CPU reference implementation supports `Input`, `Dense`, `ReLU`, `Sigmoid`, `Tanh`, and element-wise `Add`. The original accepted MVP was Input/Dense/ReLU; Add and the additional activations are later additive extensions that make multi-input merging and common nonlinear transformations executable.
+The current .NET CPU reference implementation supports `Input`, `Dense`, `ReLU`, `Sigmoid`, `Tanh`, `Softmax`, and element-wise `Add`. The original accepted MVP was Input/Dense/ReLU; Add and the additional activations are later additive extensions that make multi-input merging and common nonlinear transformations executable.
+
+`SoftmaxNode` consumes one fixed-width `values` vector and produces a same-width probability vector. It uses max-shifted exponentiation, then normalizes the exponentials; the maximum shift prevents exponential overflow for finite logits. Its maximum, exponentiation/summation, and normalization passes are charged as three work units per element and observe cancellation and duration budgets. It does not define batch-axis, arbitrary tensor-axis, masking, temperature, or dynamic-shape behavior. Softmax is inference-only; no gradient or training implementation is implied.
 
 `AddNode` has two named input ports (`left`, `right`) and one `values` output. Both input tensors must match the node's fixed width; no broadcasting or implicit conversion occurs. Graph validation requires exactly one producer for every required port. The evaluator performs deterministic element-wise addition, accounts for its work in the finite budget, checks numerical finiteness, and can include the merged tensor in its bounded execution trace.
 
