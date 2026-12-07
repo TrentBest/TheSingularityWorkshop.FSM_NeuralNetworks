@@ -90,7 +90,7 @@
       <article data-cinematic-beat="arrival"><b>01 · Arrival</b><p>Enter the Neural Computation Lab, the Workshop's instrument for inspectable neural computation.</p></article>
       <article data-cinematic-beat="purpose"><b>02 · Purpose</b><p>Turn declared model inputs and parameters into bounded, inspectable results.</p></article>
       <article data-cinematic-beat="composition"><b>03 · Composition</b><p>NeuralNetworks owns computation. FSM_COS and FSM_Execution are intended composition and execution neighbors; Hermit retains goals and authority. This is an architecture map, not a live integration claim.</p></article>
-      <article data-cinematic-beat="proof"><b>04 · Proof</b><p>The browser Dense + ReLU fixture resolves [2, 1] to [4, 3]. The .NET reference now also verifies a two-input Add merge: 18/18 tests passed at its cited code revision.</p></article>
+      <article data-cinematic-beat="proof"><b>04 · Proof</b><p>The browser Dense + ReLU fixture resolves [2, 1] to [4, 3]. The .NET reference now also verifies a two-input Add merge: 20/20 tests passed at its cited code revision, including Sigmoid and Tanh activation checks.</p></article>
       <article data-cinematic-beat="handoff"><b>05 · Handoff</b><p>Take control of the fixture, inspect its evidence, and examine what remains outside the implementation.</p></article>
     </div>
     <div class="arrival-foot">
@@ -115,7 +115,7 @@
 
     <section class="statusbar" aria-label="Readiness and evidence">
       <div class="status"><div class="k">CPU reference evaluator</div><strong class="ok">IMPLEMENTED</strong></div>
-      <div class="status"><div class="k">.NET verification</div><strong class="ok">18 TESTS · PASSING</strong></div>
+      <div class="status"><div class="k">.NET verification</div><strong class="ok">20 TESTS · PASSING</strong></div>
       <div class="status"><div class="k">GPU backend</div><strong class="planned">NOT SELECTED</strong></div>
       <div class="status"><div class="k">Pages artifact</div><strong class="ok" id="pagesStatus">BUILD PROVENANCE LOADING</strong></div>
     </section>
@@ -168,7 +168,7 @@
           </section>
           <section class="tabpage" id="page-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
             <div class="cards">
-              <article class="info"><div class="state">Verified · exact-head .NET CI</div><h3>CPU evaluator + graph merge</h3><p>The current code checkpoint passed 18/18 .NET 10 tests with zero build warnings and errors. Inspect <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/fc8b3942555601a2380068a4537616a6e277182d">source revision</a> and <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594">exact workflow run</a>. The earlier 14-test evaluator baseline remains separately recorded in the <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556">original run</a>.</p></article>
+              <article class="info"><div class="state">Verified · exact-head .NET CI</div><h3>CPU evaluator + graph merge</h3><p>The current code checkpoint passed 20/20 .NET 10 tests with zero build warnings and errors, including Sigmoid and Tanh activation behavior. Inspect <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/b7f8385688c72aeb7ab5d95e182bc69455ea0ca6">source revision</a> and <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737078429">exact workflow run</a>. The earlier 14-test evaluator baseline remains separately recorded in the <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556">original run</a>.</p></article>
               <article class="info"><div class="state">Built · Pages CI</div><h3>Learning experience</h3><p>This site is assembled and validated by the repository Pages workflow. Its build provenance is shown below.</p><p id="buildIdentity">Reading build identity…</p></article>
               <article class="info"><div class="state future">Separate verification required</div><h3>Repository policy</h3><p>The current Sith Policy workflow is failing. A Pages artifact passing does not make branch policy green.</p></article>
             </div>
