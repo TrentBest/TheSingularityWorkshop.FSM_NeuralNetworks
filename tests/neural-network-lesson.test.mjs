@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateDenseRelu, evaluateActivations } from "../assets/neural-network-lesson.mjs";
+import { evaluateDenseRelu, evaluateActivations, evaluateSoftmax } from "../assets/neural-network-lesson.mjs";
 
 test("matches the documented two-input Dense + ReLU fixture", () => {
   const result = evaluateDenseRelu(2, 1);
@@ -42,4 +42,19 @@ test("browser Sigmoid remains finite for extreme finite values", () => {
 
 test("browser activation comparison rejects non-finite inputs", () => {
   assert.throws(() => evaluateActivations([0, Number.NaN]), RangeError);
+});
+
+test("browser Softmax normalizes equal logits to a uniform distribution", () => {
+  assert.deepEqual(evaluateSoftmax([5, 5, 5, 5]), [0.25, 0.25, 0.25, 0.25]);
+});
+
+test("browser Softmax remains stable for extreme finite logits", () => {
+  const probabilities = evaluateSoftmax([1e308, 1e308, -1e308]);
+  assert.deepEqual(probabilities, [0.5, 0.5, 0]);
+  assert.equal(probabilities.reduce((sum, value) => sum + value, 0), 1);
+});
+
+test("browser Softmax rejects empty and non-finite logits", () => {
+  assert.throws(() => evaluateSoftmax([]), RangeError);
+  assert.throws(() => evaluateSoftmax([0, Number.POSITIVE_INFINITY]), RangeError);
 });
