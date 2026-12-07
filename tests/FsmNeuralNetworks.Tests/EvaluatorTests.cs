@@ -132,6 +132,60 @@ public sealed class EvaluatorTests
     }
 
     [Fact]
+    public void SoftmaxNormalizesEqualLogitsToUniformProbabilities()
+    {
+        var graph = new NeuralGraph(
+            "softmax-uniform",
+            [new InputNode("input", 4), new SoftmaxNode("softmax", 4)],
+            [new NeuralEdge("input", "values", "softmax", "values")]);
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { 7d, 7d, 7d, 7d } },
+            Budget(),
+            captureTrace: true);
+
+        Assert.Equal(new[] { 0.25d, 0.25d, 0.25d, 0.25d }, result.Outputs["softmax.values"]);
+        Assert.Equal(1d, result.Outputs["softmax.values"].Sum(), 14);
+        Assert.Equal(result.Outputs["softmax.values"], result.Trace.Single(t => t.NodeId == "softmax").Values);
+    }
+
+    [Fact]
+    public void SoftmaxIsStableForExtremeFiniteLogits()
+    {
+        var graph = new NeuralGraph(
+            "softmax-extremes",
+            [new InputNode("input", 3), new SoftmaxNode("softmax", 3)],
+            [new NeuralEdge("input", "values", "softmax", "values")]);
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { 1e308, 1e308, -1e308 } },
+            Budget());
+
+        var probabilities = result.Outputs["softmax.values"];
+        Assert.Equal(0.5d, probabilities[0], 14);
+        Assert.Equal(0.5d, probabilities[1], 14);
+        Assert.Equal(0d, probabilities[2]);
+        Assert.Equal(1d, probabilities.Sum(), 14);
+        Assert.All(probabilities, value => Assert.True(double.IsFinite(value) && value >= 0d && value <= 1d));
+    }
+
+    [Fact]
+    public void SoftmaxRejectsWorkBudgetBelowThreePassCost()
+    {
+        var graph = new NeuralGraph(
+            "softmax-budget",
+            [new InputNode("input", 4), new SoftmaxNode("softmax", 4)],
+            [new NeuralEdge("input", "values", "softmax", "values")]);
+
+        Assert.Throws<NeuralBudgetExceededException>(() => new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { 1d, 2d, 3d, 4d } },
+            Budget() with { MaxWorkOperations = 11 }));
+    }
+
+    [Fact]
     public void RejectsMissingRequiredAddInput()
     {
         Assert.Throws<ArgumentException>(() => new NeuralGraph(
