@@ -257,3 +257,19 @@ Both consume and produce the `values` port with the same fixed width. They requi
 Sigmoid uses a sign-dependent formulation: for nonnegative x it evaluates `1 / (1 + exp(-x))`; for negative x it evaluates `exp(x) / (1 + exp(x))`. This avoids evaluating an exponentially large positive argument and keeps finite extreme inputs within the representable output range. Tanh uses `Math.Tanh` on binary64 values.
 
 The conformance tests cover ordinary values for both activations and extreme finite inputs for Sigmoid. These additions do not introduce training, derivatives/backpropagation, parameter updates, arbitrary activation plug-ins, broadcasting, dynamic shapes, recurrence, GPU execution, or a new public API version family.
+
+
+## 11. Post-acceptance extension: stable Softmax normalization
+
+The reference evaluator now includes `SoftmaxNode` as a fixed-width vector operation. It consumes one required `values` port and produces a same-width `values` vector. It does not add tensor-axis, batch-axis, masking, temperature, or dynamic-shape semantics.
+
+For logits \(z\), the operation computes:
+
+\[
+p_i = \frac{\exp(z_i - \max_j z_j)}{\sum_k \exp(z_k - \max_j z_j)}
+\]
+
+Subtracting the maximum ensures every exponent argument is non-positive, avoiding exponential overflow for finite binary64 logits. The implementation performs three bounded passes (maximum, exponentiation/summation, normalization), charges three work units per element, and observes cancellation and duration limits during each pass. The denominator must be finite and positive; outputs are checked for finite values by the evaluator. The output is a probability vector whose elements sum to approximately one within binary64 rounding.
+
+The conformance suite covers uniform logits, extreme finite logits, probability normalization, trace consistency, and rejection when the work budget is below the declared three-pass estimate. This is an additive inference operation, not training support: no Softmax gradient, loss, backpropagation, or optimizer is implemented.
+
