@@ -22,7 +22,7 @@ The Pages experience is a compact Neural Computation Lab rather than a generic d
 4. **Proof:** expose the browser Dense + ReLU teaching calculator, a static source-backed Add merge example, and exact-revision .NET evaluator evidence.
 5. **Handoff:** let visitors adjust the browser fixture and inspect architecture, evidence, and boundaries.
 
-The browser Dense + ReLU fixture is a teaching calculation. Its activation lens applies ReLU, Sigmoid, and Tanh to the same pre-activation values so visitors can compare their shapes and outputs; this is separate JavaScript teaching code, not the .NET nodes. The notebook's Add merge example is static and sourced from the .NET conformance test. No browser element loads or invokes the .NET assembly. No GPU backend, Hermit, Gestures, or Physics integration is invoked.
+The browser Dense + ReLU fixture is a teaching calculation. Its activation lens applies ReLU, Sigmoid, and Tanh, plus a max-shifted Softmax probability normalization, to the same pre-activation values so visitors can compare their shapes and outputs; this is separate JavaScript teaching code, not the .NET nodes. The notebook's Add merge example is static and sourced from the .NET conformance test. No browser element loads or invokes the .NET assembly. No GPU backend, Hermit, Gestures, or Physics integration is invoked.
 
 ## Implemented and verified evidence
 
