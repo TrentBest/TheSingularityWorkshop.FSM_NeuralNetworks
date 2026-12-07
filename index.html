@@ -152,6 +152,7 @@
               <article><span>ReLU</span><strong id="activationRelu">[4, 3]</strong></article>
               <article><span>Sigmoid</span><strong id="activationSigmoid">[0.982, 0.953]</strong></article>
               <article><span>Tanh</span><strong id="activationTanh">[0.999, 0.995]</strong></article>
+              <article><span>Softmax · probability</span><strong id="activationSoftmax">[0.731, 0.269]</strong></article>
             </div>
             <p class="notice">Browser-side teaching comparison only. These values are calculated by the separate JavaScript fixture; they do not execute the .NET nodes.</p>
           </section>
@@ -205,7 +206,7 @@
     </footer>
   </main>
   <script type="module">
-    import { evaluateDenseRelu, evaluateActivations } from "./assets/neural-network-lesson.mjs";
+    import { evaluateDenseRelu, evaluateActivations, evaluateSoftmax } from "./assets/neural-network-lesson.mjs";
     const byId = id => document.getElementById(id);
     const enterLab = () => { document.body.classList.add("lab-entered"); byId("x1").focus(); };
     byId("enterLab").addEventListener("click", enterLab);
@@ -221,7 +222,7 @@
       if (x1.value.trim() === "" || x2.value.trim() === "") {
         byId("inputStatus").textContent = "Enter two finite numbers.";
         byId("z1").textContent = byId("z2").textContent = byId("y").textContent = "—";
-        byId("activationRelu").textContent = byId("activationSigmoid").textContent = byId("activationTanh").textContent = "—";
+        byId("activationRelu").textContent = byId("activationSigmoid").textContent = byId("activationTanh").textContent = byId("activationSoftmax").textContent = "—";
         return;
       }
       try {
@@ -233,6 +234,7 @@
         byId("activationRelu").textContent = "[ " + result.output.map(fmt).join(", ") + " ]";
         byId("activationSigmoid").textContent = "[ " + activations.sigmoid.map(fmt).join(", ") + " ]";
         byId("activationTanh").textContent = "[ " + activations.tanh.map(fmt).join(", ") + " ]";
+        byId("activationSoftmax").textContent = "[ " + evaluateSoftmax(result.dense).map(fmt).join(", ") + " ]";
         byId("inputStatus").textContent = "Calculated from the fixed Dense parameters; activation lens compares three functions.";
       } catch {
         byId("inputStatus").textContent = "Inputs and intermediate values must remain finite.";
