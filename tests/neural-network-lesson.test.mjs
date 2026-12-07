@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateDenseRelu } from "../assets/neural-network-lesson.mjs";
+import { evaluateDenseRelu, evaluateActivations } from "../assets/neural-network-lesson.mjs";
 
 test("matches the documented two-input Dense + ReLU fixture", () => {
   const result = evaluateDenseRelu(2, 1);
@@ -20,4 +20,26 @@ test("rejects non-finite inputs", () => {
 
 test("rejects non-finite intermediate values", () => {
   assert.throws(() => evaluateDenseRelu(1e308, 1), RangeError);
+});
+
+test("compares ReLU, Sigmoid, and Tanh on the same finite pre-activations", () => {
+  const values = [-1, 0, 1];
+  const result = evaluateActivations(values);
+  assert.deepEqual(values.map(value => Math.max(0, value)), [0, 0, 1]);
+  assert.deepEqual(result.sigmoid, [
+    1 / (1 + Math.exp(1)),
+    0.5,
+    1 / (1 + Math.exp(-1))
+  ]);
+  assert.deepEqual(result.tanh, values.map(value => Math.tanh(value)));
+});
+
+test("browser Sigmoid remains finite for extreme finite values", () => {
+  const result = evaluateActivations([-1e308, 0, 1e308]);
+  assert.deepEqual(result.sigmoid, [0, 0.5, 1]);
+  assert.deepEqual(result.tanh, [-1, 0, 1]);
+});
+
+test("browser activation comparison rejects non-finite inputs", () => {
+  assert.throws(() => evaluateActivations([0, Number.NaN]), RangeError);
 });
