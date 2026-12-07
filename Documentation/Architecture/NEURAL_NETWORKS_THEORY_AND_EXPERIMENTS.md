@@ -63,12 +63,14 @@ The same fixture should be used by the browser lesson, CPU reference evaluator, 
 
 A layered feed-forward network is a useful first model, but neural computation is more naturally described as a directed graph:
 
-- Nodes are operations such as Input, Dense, ReLU, and element-wise Add.
+- Nodes are operations such as Input, Dense, ReLU, Sigmoid, Tanh, and element-wise Add.
 - Ports define named inputs and outputs, including shape and element type.
 - Edges connect one node's output port to another node's input port.
 - A valid first-slice graph is acyclic and can be evaluated in topological order.
 
-The current CPU reference includes a binary element-wise Add operation. For equal-width input vectors `a` and `b`, it computes `c[i] = a[i] + b[i]` for each index. Its named `left` and `right` ports make a true two-producer merge explicit; both inputs must match the declared width, and broadcasting is not inferred. The output port is `values`. The operation participates in the same finite work, memory, cancellation, and trace budgets as Dense and ReLU.
+The current CPU reference includes ReLU, Sigmoid, and Tanh activation operations, plus a binary element-wise Add operation. For equal-width input vectors `a` and `b`, it computes `c[i] = a[i] + b[i]` for each index. Its named `left` and `right` ports make a true two-producer merge explicit; both inputs must match the declared width, and broadcasting is not inferred. The output port is `values`. The operation participates in the same finite work, memory, cancellation, and trace budgets as Dense and ReLU.
+
+Sigmoid is the logistic function, mapping finite real inputs into [0, 1]. Its implementation uses a sign-split expression to avoid overflow in the exponential for large-magnitude inputs. Tanh maps finite real inputs into [-1, 1]. Both are same-shape unary nodes and are charged one work unit per element; neither implies gradient or training support.
 
 A layer list is one convenient way to author a subset of graphs. A graph representation leaves room for branching, merging, normalization, and other operations without redefining the whole model format. Cycles and recurrent state are deliberately outside the first DAG evaluator; they require explicit temporal semantics.
 
@@ -153,7 +155,7 @@ Performance claims must separate model math from orchestration, validation, trac
 
 ## 10. Status and implementation boundary
 
-The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The initial .NET 10 CPU reference evaluator passed its dedicated exact-commit CI build and 14 tests. The later additive graph-merge implementation is verified at code checkpoint `fc8b3942555601a2380068a4537616a6e277182d`: .NET 10 run [#18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed 18 tests with zero build warnings and errors. The joint-target proposal fixture maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation. The latest exact code checkpoint `fc8b3942555601a2380068a4537616a6e277182d` verifies the joint-target fixture, graph fan-out, and Add merge/validation tests together: .NET 10 run [#18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed 18 tests with zero build warnings and errors. GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims.
+The browser lesson is an educational calculator for one fixed Dense + ReLU fixture. The initial .NET 10 CPU reference evaluator passed its dedicated exact-commit CI build and 14 tests. The later additive graph-merge implementation is verified at code checkpoint `fc8b3942555601a2380068a4537616a6e277182d`: .NET 10 run [#18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed 18 tests with zero build warnings and errors. The joint-target proposal fixture maps two consumer-derived joint-error values through a small Dense graph, checks repeatability and trace order, and demonstrates consumer-side clamping. It is not a kinematics solver or physical simulation. The latest previously verified code checkpoint `fc8b3942555601a2380068a4537616a6e277182d` verifies the joint-target fixture, graph fan-out, and Add merge/validation tests together: .NET 10 run [#18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed 18 tests with zero build warnings and errors. Sigmoid and Tanh are a subsequent additive implementation slice; their current verification is recorded by the latest exact-head workflow evidence. GPU acceleration, training, recurrent execution, and live Hermit integration are not implemented claims.
 
 - [Architecture](ARCHITECTURE.md)
 - [MVP contract decisions](MVP_CONTRACT_DECISIONS.md)

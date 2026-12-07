@@ -241,3 +241,19 @@ Each deferred item should be resolved with alternatives, evidence, trade-offs, a
 **Gate satisfied:** the user accepted the MVP direction. Implementation may begin on `development`. The first CPU inference slice should implement only the DAG subset, logical tensor boundary, immutable model-version behavior, finite-value validation, bounded optional trace, and the acceptance fixture. The embodied motor-control workload follows as a second conformance/benchmark target on the same evaluator. It should not introduce a GPU dependency, training framework, broad model zoo, or consumer-specific authority.
 
 No NuGet publication, master change, or additional branch is authorized by this record.
+
+
+## 11. Post-acceptance extension: Sigmoid and Tanh activations
+
+**Disposition: Additive pre-publication implementation extension; does not revise the historical MVP acceptance contract.**
+
+The CPU reference evaluator now also supports two fixed-width unary activation nodes:
+
+- `SigmoidNode`: computes the logistic function `1 / (1 + exp(-x))` and emits values in [0, 1].
+- `TanhNode`: computes the hyperbolic tangent and emits values in [-1, 1].
+
+Both consume and produce the `values` port with the same fixed width. They require one producer, reject missing or shape-incompatible edges through normal graph validation, and add one unit of declared work per tensor element to the finite work budget. Their loops observe cancellation and duration limits at the same bounded interval as the other element-wise operations. Outputs pass through the evaluator's common finite-value validation and may be captured in the existing bounded trace.
+
+Sigmoid uses a sign-dependent formulation: for nonnegative x it evaluates `1 / (1 + exp(-x))`; for negative x it evaluates `exp(x) / (1 + exp(x))`. This avoids evaluating an exponentially large positive argument and keeps finite extreme inputs within the representable output range. Tanh uses `Math.Tanh` on binary64 values.
+
+The conformance tests cover ordinary values for both activations and extreme finite inputs for Sigmoid. These additions do not introduce training, derivatives/backpropagation, parameter updates, arbitrary activation plug-ins, broadcasting, dynamic shapes, recurrence, GPU execution, or a new public API version family.

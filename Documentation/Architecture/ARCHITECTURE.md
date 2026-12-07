@@ -106,11 +106,11 @@ At minimum, validation should establish:
 
 ### Current CPU reference operation profile
 
-The current .NET CPU reference implementation supports `Input`, `Dense`, `ReLU`, and element-wise `Add`. The original accepted MVP was Input/Dense/ReLU; Add is a later additive extension that makes multi-input graph merging executable.
+The current .NET CPU reference implementation supports `Input`, `Dense`, `ReLU`, `Sigmoid`, `Tanh`, and element-wise `Add`. The original accepted MVP was Input/Dense/ReLU; Add and the additional activations are later additive extensions that make multi-input merging and common nonlinear transformations executable.
 
 `AddNode` has two named input ports (`left`, `right`) and one `values` output. Both input tensors must match the node's fixed width; no broadcasting or implicit conversion occurs. Graph validation requires exactly one producer for every required port. The evaluator performs deterministic element-wise addition, accounts for its work in the finite budget, checks numerical finiteness, and can include the merged tensor in its bounded execution trace.
 
-Fan-out and fan-in are now both covered by tests. This does not imply arbitrary graph mutation, broadcasting, dynamic shapes, recurrent edges, or stateful execution. The graph remains a validated stateless DAG.
+Sigmoid uses a sign-split logistic formula to avoid exponential overflow for large finite inputs; Tanh delegates to the platform binary64 hyperbolic tangent. Both preserve fixed width, use one `values` input/output port, participate in work/time/cancellation/trace budgets, and are checked for finite results. Fan-out, fan-in, and activation behavior are covered by tests. This does not imply arbitrary graph mutation, broadcasting, dynamic shapes, recurrent edges, or stateful execution. The graph remains a validated stateless DAG.
 
 The first educational model can be a small feed-forward network. Recurrent networks, dynamic graphs, convolutional models, attention, and model import formats remain future scope until a concrete experiment requires them.
 

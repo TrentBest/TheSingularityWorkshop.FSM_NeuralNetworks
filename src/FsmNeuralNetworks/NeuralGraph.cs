@@ -59,6 +59,20 @@ public sealed class ReluNode(string id, int width) : NeuralNode(id, width)
     internal override IReadOnlyList<string> InputPorts => ["values"];
 }
 
+/// <summary>Numerically stable logistic activation over a fixed-width tensor.</summary>
+public sealed class SigmoidNode(string id, int width) : NeuralNode(id, width)
+{
+    public override string OutputPort => "values";
+    internal override IReadOnlyList<string> InputPorts => ["values"];
+}
+
+/// <summary>Hyperbolic-tangent activation over a fixed-width tensor.</summary>
+public sealed class TanhNode(string id, int width) : NeuralNode(id, width)
+{
+    public override string OutputPort => "values";
+    internal override IReadOnlyList<string> InputPorts => ["values"];
+}
+
 public sealed class AddNode : NeuralNode
 {
     private static readonly string[] Ports = ["left", "right"];
@@ -193,7 +207,7 @@ public sealed class NeuralValidationException(string message) : Exception(messag
 public sealed class NeuralNumericalFailureException(string message) : ArithmeticException(message) { }
 public sealed class NeuralBudgetExceededException(string message) : Exception(message) { }
 
-/// <summary>Deterministic binary64 CPU reference evaluator for Input, Dense, ReLU, and element-wise Add DAGs.</summary>
+/// <summary>Deterministic binary64 CPU reference evaluator for Input, Dense, ReLU, Sigmoid, Tanh, and Add DAGs.</summary>
 public sealed class CpuReferenceEvaluator
 {
     public EvaluationResult Evaluate(
@@ -217,6 +231,8 @@ public sealed class CpuReferenceEvaluator
             {
                 DenseNode dense => checked((long)dense.InputWidth * dense.Width + dense.Width),
                 ReluNode relu => relu.Width,
+                SigmoidNode sigmoid => sigmoid.Width,
+                TanhNode tanh => tanh.Width,
                 AddNode add => add.Width,
                 _ => 0L
             };
@@ -307,6 +323,50 @@ public sealed class CpuReferenceEvaluator
                                 throw new NeuralBudgetExceededException("Execution time budget exceeded.");
                         }
                         result[i] = Math.Max(0d, source[i]);
+                    }
+                    break;
+                }
+                case SigmoidNode:
+                {
+                    var source = valuesByNode[incoming[(node.Id, "values")].SourceNodeId];
+                    result = new double[source.Length];
+                    for (var i = 0; i < source.Length; i++)
+                    {
+                        if ((i & 1023) == 0)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            if (watch.Elapsed > budget.MaxDuration)
+                                throw new NeuralBudgetExceededException("Execution time budget exceeded.");
+                        }
+
+                        // Split by sign so exp() never receives a large positive argument.
+                        var value = source[i];
+                        if (value >= 0d)
+                        {
+                            var exp = Math.Exp(-value);
+                            result[i] = 1d / (1d + exp);
+                        }
+                        else
+                        {
+                            var exp = Math.Exp(value);
+                            result[i] = exp / (1d + exp);
+                        }
+                    }
+                    break;
+                }
+                case TanhNode:
+                {
+                    var source = valuesByNode[incoming[(node.Id, "values")].SourceNodeId];
+                    result = new double[source.Length];
+                    for (var i = 0; i < source.Length; i++)
+                    {
+                        if ((i & 1023) == 0)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            if (watch.Elapsed > budget.MaxDuration)
+                                throw new NeuralBudgetExceededException("Execution time budget exceeded.");
+                        }
+                        result[i] = Math.Tanh(source[i]);
                     }
                     break;
                 }

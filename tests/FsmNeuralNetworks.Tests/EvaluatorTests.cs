@@ -87,6 +87,49 @@ public sealed class EvaluatorTests
     }
 
     [Fact]
+    public void SigmoidAndTanhProduceExpectedActivationValues()
+    {
+        var graph = new NeuralGraph(
+            "activation-v1",
+            [
+                new InputNode("input", 3),
+                new SigmoidNode("sigmoid", 3),
+                new TanhNode("tanh", 3)
+            ],
+            [
+                new NeuralEdge("input", "values", "sigmoid", "values"),
+                new NeuralEdge("input", "values", "tanh", "values")
+            ]);
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { -1d, 0d, 1d } },
+            Budget());
+
+        Assert.Equal(new[] { 1d / (1d + Math.Exp(1d)), 0.5d, 1d / (1d + Math.Exp(-1d)) },
+            result.Outputs["sigmoid.values"], precision: 14);
+        Assert.Equal(new[] { Math.Tanh(-1d), 0d, Math.Tanh(1d) },
+            result.Outputs["tanh.values"], precision: 14);
+    }
+
+    [Fact]
+    public void SigmoidRemainsFiniteForExtremeFiniteInputs()
+    {
+        var graph = new NeuralGraph(
+            "sigmoid-extremes",
+            [new InputNode("input", 3), new SigmoidNode("sigmoid", 3)],
+            [new NeuralEdge("input", "values", "sigmoid", "values")]);
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { -1e308, 0d, 1e308 } },
+            Budget());
+
+        Assert.Equal(new[] { 0d, 0.5d, 1d }, result.Outputs["sigmoid.values"]);
+        Assert.All(result.Outputs["sigmoid.values"], value => Assert.True(double.IsFinite(value)));
+    }
+
+    [Fact]
     public void RejectsMissingRequiredAddInput()
     {
         Assert.Throws<ArgumentException>(() => new NeuralGraph(

@@ -8,7 +8,7 @@
 
 ## Domain responsibility
 
-NeuralNetworks owns backend-neutral neural model semantics and bounded numerical inference. The current implementation is a stateless directed acyclic graph (DAG) evaluated by a deterministic binary64 CPU reference implementation. Its operation vocabulary is deliberately bounded: Input, Dense, ReLU, and element-wise Add. Add is a post-acceptance extension that enables explicit two-input graph merging.
+NeuralNetworks owns backend-neutral neural model semantics and bounded numerical inference. The current implementation is a stateless directed acyclic graph (DAG) evaluated by a deterministic binary64 CPU reference implementation. Its operation vocabulary is deliberately bounded: Input, Dense, ReLU, Sigmoid, Tanh, and element-wise Add. Add enables explicit two-input graph merging; Sigmoid and Tanh extend the unary activation family.
 
 The repository is GPU-first in architectural intent, not GPU-only. No accelerator backend or device-selection contract is implemented. The CPU reference is a correctness and portability path, not a claim of GPU performance.
 
@@ -26,7 +26,7 @@ The browser Dense + ReLU fixture is a teaching calculation. The notebook's Add m
 
 ## Implemented and verified evidence
 
-- The .NET 10 library contains `NeuralGraph`, `InputNode`, `DenseNode`, `ReluNode`, `AddNode`, `EvaluationBudget`, `CpuReferenceEvaluator`, bounded results, and optional bounded execution traces.
+- The .NET 10 library contains `NeuralGraph`, `InputNode`, `DenseNode`, `ReluNode`, `SigmoidNode`, `TanhNode`, `AddNode`, `EvaluationBudget`, `CpuReferenceEvaluator`, bounded results, and optional bounded execution traces.
 - The initial evaluator revision `efb2b9557c624484ab04e9e4c977e0b2a89c3956` passed its exact-revision build and 14 tests: [GitHub Actions run #45781809556](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556).
 - Code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0` adds the deterministic joint-target proposal fixture and a separate input fan-out test. Exact-head .NET run [#13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702376961) passed **15/15 tests**, with zero warnings and errors. The joint-target fixture maps consumer-derived shoulder/elbow error values through a small Dense graph, checks repeatability and trace order, and demonstrates a consumer-side clamp. The fan-out test verifies one input can feed two independent operations and expose both outputs. Neither test simulates a physical arm, solves inverse kinematics, models torque/force, or controls a live rig.
 - Code checkpoint `fc8b3942555601a2380068a4537616a6e277182d` adds multi-input `AddNode` and its merge/validation tests: [exact-head .NET run #18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed **18/18 tests**, with zero build warnings and errors. `AddNode` requires same-width `left` and `right` inputs, produces `values`, rejects missing or shape-mismatched ports, and participates in finite work/memory/cancellation/trace budgets.
@@ -34,7 +34,7 @@ The browser Dense + ReLU fixture is a teaching calculation. The notebook's Add m
 
 ## Explicit boundaries
 
-- No GPU backend, training/optimizer, recurrent/stateful evaluator, model zoo, or live Hermit controller is implemented.
+- No GPU backend, training/optimizer, recurrent/stateful evaluator, model zoo, or live Hermit controller is implemented. Sigmoid and Tanh are inference-only activations; gradients and backpropagation are not implemented.
 - No imported Unity armature or per-joint FSM array is claimed.
 - The joint-target proposal fixture is a conformance example for the existing evaluator, not a physical simulation or a complete embodied-control solution. Fan-out is supported and tested; `AddNode` supplies the current explicit two-input merge. Arbitrary multi-input operators, broadcasting, dynamic shapes, and recurrent execution are not implemented.
 - DataWarehouse remains the intended storage foundation; NeuralNetworks does not own a competing general-purpose memory manager.

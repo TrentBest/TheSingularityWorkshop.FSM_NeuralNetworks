@@ -24,7 +24,7 @@ The design is intentionally **GPU-first, not GPU-only**. The CPU reference path 
 ## 2. Architecture at a glance
 
 - **Model semantics:** validated directed acyclic computation graphs with stable node and port identities.
-- **Current CPU reference operations:** `Input`, `Dense`, `ReLU`, and element-wise `Add`; binary64 values; immutable model-version snapshots; finite enforceable execution budgets.
+- **Current CPU reference operations:** `Input`, `Dense`, `ReLU`, `Sigmoid`, `Tanh`, and element-wise `Add`; binary64 values; immutable model-version snapshots; finite enforceable execution budgets.
 - **Execution evidence:** optional, bounded traces captured from the same execution that produces the result.
 - **Backend boundary:** backend-neutral contracts; actual backend/device and fallback behavior must be observable.
 - **Memory:** DataWarehouse is the storage foundation. NeuralNetworks does not create a competing general-purpose memory manager.
@@ -44,7 +44,7 @@ ReLU([4, 3])   = [4, 3]
 
 The expected output is `[4, 3]`. This fixture is intended to become the shared CPU, trace, and future backend-conformance example.
 
-The current graph implementation also supports explicit two-input merging through `AddNode(left, right)`. It requires equal-width tensors, rejects missing or mismatched ports, and computes element-wise addition. The browser lesson remains the separate fixed Dense + ReLU teaching calculator; the notebook includes a static .NET-backed Add example but does not execute the .NET Add operation.
+The current graph implementation also supports `SigmoidNode` and `TanhNode` as same-width unary activations. Sigmoid uses a sign-split formula to avoid exponential overflow on large finite inputs; Tanh uses binary64 `Math.Tanh`. Both are work-budgeted and checked for finite outputs. It also supports explicit two-input merging through `AddNode(left, right)`. It requires equal-width tensors, rejects missing or mismatched ports, and computes element-wise addition. The browser lesson remains the separate fixed Dense + ReLU teaching calculator; the notebook includes a static .NET-backed Add example but does not execute the .NET Add operation.
 
 Current exact code checkpoint [`fc8b3942`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/fc8b3942555601a2380068a4537616a6e277182d) passed [.NET run #18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594): **18/18 tests**, zero build warnings, zero build errors.
 
