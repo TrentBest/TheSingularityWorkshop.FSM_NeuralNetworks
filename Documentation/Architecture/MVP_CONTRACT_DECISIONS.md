@@ -80,6 +80,7 @@ An inference request observes exactly one immutable model version:
 - A model version contains a validated graph and a consistent parameter set.
 - Parameter updates produce a new version; they do not mutate parameter storage visible to an in-flight inference.
 - An inference captures its model version before execution and uses that version for every operation.
+- Caller-owned input vectors are copied once into evaluator-owned snapshots before finite-value validation and execution; validation and computation consume the same captured values.
 - Results and traces identify the model version used.
 - Implementations may use immutable value objects, copy-on-write storage, or another mechanism, provided the observable snapshot guarantee holds.
 
