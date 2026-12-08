@@ -62,6 +62,8 @@ The current implementation is an initial reference slice, not yet a GPU backend,
 
 ## 4. Documentation
 
+Explore the proposed [Intentional Network Authoring contract](Documentation/Architecture/INTENTIONAL_NETWORK_AUTHORING.md) for the future path from explicit intent to validated graph changes. This is a design proposal, not an implemented authoring API.
+
 Start with the [Neural Networks theory and experiments guide](Documentation/Architecture/NEURAL_NETWORKS_THEORY_AND_EXPERIMENTS.md) for the mathematics, graph model, tensor semantics, inference-versus-training boundary, and planned hands-on experiments.
 
 | Document | Responsibility |
@@ -70,6 +72,7 @@ Start with the [Neural Networks theory and experiments guide](Documentation/Arch
 | [MVP contract decisions](Documentation/Architecture/MVP_CONTRACT_DECISIONS.md) | Exact first-slice numerical, graph, budget, trace, and acceptance-fixture rules |
 | [Tensor shape and batch semantics](Documentation/Architecture/TENSOR_SHAPE_AND_BATCH_SEMANTICS.md) | Current rank-1 vector contract and the explicit gate for future tensor/batch support |
 | [Repeated joint-control workload](Documentation/Architecture/REPEATED_JOINT_CONTROL_WORKLOAD.md) | Synthetic repeated-inference workload, proposal semantics, and future experiment gate |
+| [Intentional network authoring](Documentation/Architecture/INTENTIONAL_NETWORK_AUTHORING.md) | Proposed LLM-assisted, change-driven model synthesis with hard constraints, explicit acceptance cases, and human approval |
 | [DataWarehouse and byte-state storage](Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md) | Storage ownership, neural record mapping, bulk tensor regions, and discrete FSM-state encoding |
 | [Workshop runtime integration](Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md) | FSM_COS composition, FSM_Execution lifecycle, provider boundaries, and Hermit authority |
 
