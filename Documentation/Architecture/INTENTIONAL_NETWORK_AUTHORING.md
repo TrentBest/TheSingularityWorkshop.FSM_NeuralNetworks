@@ -60,13 +60,14 @@ For example, if current bits are `1111` and the desired bits are `1101`, the dif
 current XOR desired = 0010
 ```
 
-The mask identifies the bit that must change. XNOR is the complement of XOR, so:
+The mask identifies the bit that must change. Apply that mask with XOR:
 
 ```text
-current XNOR desired = 1101
+current XOR differenceMask = desired
+1111 XOR 0010 = 1101
 ```
 
-The implementation must distinguish the *difference mask* from an XNOR result; they are not interchangeable. A small exact logic network can encode the transformation and prove it over the complete finite input domain. Neural layers are appropriate only if the requirement is genuinely numerical, approximate, adaptive, or generalizes beyond a finite truth table.
+XNOR is the complement of XOR. For the two complete values, `1111 XNOR 1101 = 1101` identifies matching bit positions; it is not the operation that applies the difference mask. The implementation must distinguish the *difference mask*, the *mask application*, and an *XNOR comparison*; they are not interchangeable. A small exact logic network can encode the transformation and prove it over the complete finite input domain. Neural layers are appropriate only if the requirement is genuinely numerical, approximate, adaptive, or generalizes beyond a finite truth table.
 
 The current evaluator does not yet implement Boolean/bitwise operators. This section is a design direction, not a claim that XOR/XNOR nodes exist today.
 
@@ -104,7 +105,10 @@ Start with the smallest topology that satisfies the acceptance suite. Expand wid
 Potential collaborators should be selected by their actual existing contracts, not by their names:
 
 - NeuralNetworks owns model semantics, graph validation, numerical execution, and execution evidence.
-- Grammar/Protocol tooling may help translate structured intent into a typed authoring request only if their existing contracts support it.
+- **HeadlessAi** is the candidate LLM transport boundary: its current domain sends bounded HTTP requests through explicit endpoint adapters and returns response content. It does not own graph authoring, output meaning, or execution authority.
+- **ProtocolAi** can provide application-owned vocabulary identities and typed/versioned event exchange. Its current contract does not provide an LLM client or model inference.
+- **GrammarAi** can describe and validate structural grammars and typed knowledge-map relationships. Its current contract does not own the LLM, neural model, inference, tokenization, or tool execution.
+- A future authoring host could compose these boundaries: HeadlessAi transports the prompt/response, ProtocolAi identifies domain vocabulary, GrammarAi structures an authoring language, and NeuralNetworks validates and evaluates the proposed graph. This is an integration hypothesis, not an existing end-to-end pipeline.
 - An LLM-facing authoring tool may propose a candidate and explain it; it does not bypass validators or approval.
 - DataWarehouse may own durable versioned artifacts and evidence storage under its own storage contracts.
 - Hermit may consume validated model results under its own goal, permission, and action-authority rules; it does not become the neural model compiler by implication.
