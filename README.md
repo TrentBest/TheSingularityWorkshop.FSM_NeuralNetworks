@@ -66,6 +66,7 @@ Start with the [Neural Networks theory and experiments guide](Documentation/Arch
 |---|---|
 | [Architecture](Documentation/Architecture/ARCHITECTURE.md) | Domain boundaries, model vocabulary, execution flow, backend strategy, testing, and milestones |
 | [MVP contract decisions](Documentation/Architecture/MVP_CONTRACT_DECISIONS.md) | Exact first-slice numerical, graph, budget, trace, and acceptance-fixture rules |
+| [Tensor shape and batch semantics](Documentation/Architecture/TENSOR_SHAPE_AND_BATCH_SEMANTICS.md) | Current rank-1 vector contract and the explicit gate for future tensor/batch support |
 | [DataWarehouse and byte-state storage](Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md) | Storage ownership, neural record mapping, bulk tensor regions, and discrete FSM-state encoding |
 | [Workshop runtime integration](Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md) | FSM_COS composition, FSM_Execution lifecycle, provider boundaries, and Hermit authority |
 
