@@ -9,7 +9,7 @@ GPU-first neural computation and educational experimentation for The Singularity
 
 ## 01 — Explore NeuralNetworks
 
-**[Enter the Neural Computation Lab](https://trentbest.github.io/TheSingularityWorkshop.FSM_NeuralNetworks/)** — experiment with the documented two-input/two-output Dense + ReLU fixture, compare ReLU/Sigmoid/Tanh on the same pre-activations, inspect the model path, and review evidence and implementation boundaries. The browser activation lens is a separate teaching calculation, not execution of the .NET nodes. The browser lesson is an educational calculation, not the .NET evaluator, a GPU backend, or a live Hermit integration.
+**[Enter the Neural Computation Lab](https://trentbest.github.io/TheSingularityWorkshop.FSM_NeuralNetworks/)** — experiment with the documented two-input/two-output Dense + ReLU fixture, compare ReLU/Sigmoid/Tanh/Softmax on the same pre-activations, inspect the model path, and review evidence and implementation boundaries. The browser activation lens is a separate teaching calculation, not execution of the .NET nodes. The browser lesson is an educational calculation, not the .NET evaluator, a GPU backend, or a live Hermit integration.
 
 **[Open the Joint Proposal Bench](https://trentbest.github.io/TheSingularityWorkshop.FSM_NeuralNetworks/joint-proposal-bench.html)** — inspect three independent synthetic joint-observation examples through one fixed Dense → Tanh graph. Adjust normalized inputs and observe bounded numerical proposals. This is a browser teaching instrument paired with a .NET repeated-inference conformance fixture; it is not a learned policy, batch evaluator, actuator command, rig integration, or physical simulation.
 
