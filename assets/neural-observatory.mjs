@@ -78,7 +78,7 @@ if (canvas) {
     $("play").textContent=state.playing?"Pause flow":"Play flow";
   }
   $("play").addEventListener("click",()=>{state.playing=!state.playing;});
-  $("step").addEventListener("click",()=>{state.playing=false;state.progress=state.progress<.34?.34:state.progress<.68?.68:1;});
+  $("step").addEventListener("click",()=>{state.playing=false;state.progress=state.progress<.34?.34:state.progress<.68?.68:0;});
   $("reset").addEventListener("click",()=>{state.progress=0;state.playing=false;});
   $("home").addEventListener("click",()=>{state.yaw=-.55;state.pitch=.18;state.zoom=1;});
   $("speed").addEventListener("input",e=>{state.speed=Number(e.target.value);$("speedValue").textContent=state.speed.toFixed(2)+"×";});
