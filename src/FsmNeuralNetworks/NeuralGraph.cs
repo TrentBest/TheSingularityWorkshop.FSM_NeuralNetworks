@@ -254,18 +254,35 @@ public sealed class CpuReferenceEvaluator
             throw new NeuralBudgetExceededException("Model parameter budget exceeded.");
 
         var inputNodes = graph.Nodes.OfType<InputNode>().ToArray();
+        if (inputs.Keys.Any(key => inputNodes.All(n => n.Id != key)))
+            throw new NeuralValidationException("An input was supplied for an unknown input node.");
+
+        // Capture every caller-owned input exactly once before validating or executing it.
+        // This prevents a mutable IReadOnlyList implementation from changing between the
+        // validation pass and the later node evaluation pass.
         long inputCount = 0;
         foreach (var node in inputNodes)
         {
-            if (!inputs.TryGetValue(node.Id, out var values) || values.Count != node.Width)
+            if (!inputs.TryGetValue(node.Id, out var values) || values is null || values.Count != node.Width)
                 throw new NeuralValidationException($"Input '{node.Id}' is missing or has the wrong shape.");
-            inputCount = checked(inputCount + values.Count);
-            if (values.Any(v => !double.IsFinite(v)))
-                throw new NeuralValidationException($"Input '{node.Id}' contains a non-finite value.");
+            inputCount = checked(inputCount + node.Width);
         }
         if (inputCount > budget.MaxInputElements) throw new NeuralBudgetExceededException("Input element budget exceeded.");
-        if (inputs.Keys.Any(key => inputNodes.All(n => n.Id != key)))
-            throw new NeuralValidationException("An input was supplied for an unknown input node.");
+
+        var inputSnapshots = new Dictionary<string, double[]>(StringComparer.Ordinal);
+        foreach (var node in inputNodes)
+        {
+            var source = inputs[node.Id];
+            var snapshot = new double[node.Width];
+            for (var i = 0; i < snapshot.Length; i++)
+            {
+                var value = source[i];
+                if (!double.IsFinite(value))
+                    throw new NeuralValidationException($"Input '{node.Id}' contains a non-finite value.");
+                snapshot[i] = value;
+            }
+            inputSnapshots.Add(node.Id, snapshot);
+        }
 
         var watch = Stopwatch.StartNew();
         var valuesByNode = new Dictionary<string, double[]>(StringComparer.Ordinal);
@@ -289,7 +306,7 @@ public sealed class CpuReferenceEvaluator
             switch (node)
             {
                 case InputNode:
-                    result = inputs[node.Id].ToArray();
+                    result = inputSnapshots[node.Id];
                     break;
                 case DenseNode dense:
                 {
