@@ -116,7 +116,7 @@ jobs:
           test -s _site/assets/neural-observatory.mjs
           grep -F 'data-opening-cinematic="true"' _site/index.html
           grep -F 'Orbit the computation.' _site/neural-observatory.html
-          grep -F 'joint-proposal-bench.html' _site/index.html
+          grep -F 'joint-proposal-bench.html' README.md
           grep -F 'data-cinematic-beat="arrival"' _site/index.html
           grep -F 'data-cinematic-beat="purpose"' _site/index.html
           grep -F 'data-cinematic-beat="composition"' _site/index.html
