@@ -344,3 +344,8 @@ The architecture is ready to move into the first implementation when:
 - Unresolved decisions are recorded rather than hidden in implementation assumptions.
 
 This document is a proposal for review. It does not authorize publication or a change to `master`.
+
+
+## 10. Intentional network authoring direction
+
+The proposed [Intentional Network Authoring Contract](INTENTIONAL_NETWORK_AUTHORING.md) explores a change-driven creation workflow in which a person specifies objectives, hard invariants, soft priorities, examples, counterexamples, and resource limits. An LLM may propose a candidate graph and explain its changes; it cannot certify correctness or bypass graph validation, deterministic CPU evaluation, acceptance suites, and human approval. Exact finite Boolean transformations should use explicit logic operations rather than an approximate neural model. This remains a proposal: no Boolean/XNOR nodes, LLM authoring API, or automatic model mutation are implemented by the current evaluator.
