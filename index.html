@@ -70,6 +70,7 @@
         <p>Two values enter. A bounded model transforms them. Every intermediate result remains inspectable. This is the Neural Computation Lab: a place to examine what a neural model actually computes—not take its output on faith.</p>
         <div class="arrival-actions">
           <button class="arrival-enter" id="enterLab" type="button">Enter the lab <span aria-hidden="true">→</span></button>
+          <a class="quiet-link" href="./joint-proposal-bench.html">Explore joint proposals</a>
           <a class="quiet-link" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/efb2b9557c624484ab04e9e4c977e0b2a89c3956">Inspect evaluator evidence</a>
         </div>
       </div>
@@ -90,11 +91,11 @@
       <article data-cinematic-beat="arrival"><b>01 · Arrival</b><p>Enter the Neural Computation Lab, the Workshop's instrument for inspectable neural computation.</p></article>
       <article data-cinematic-beat="purpose"><b>02 · Purpose</b><p>Turn declared model inputs and parameters into bounded, inspectable results.</p></article>
       <article data-cinematic-beat="composition"><b>03 · Composition</b><p>NeuralNetworks owns computation. FSM_COS and FSM_Execution are intended composition and execution neighbors; Hermit retains goals and authority. This is an architecture map, not a live integration claim.</p></article>
-      <article data-cinematic-beat="proof"><b>04 · Proof</b><p>The browser Dense + ReLU fixture resolves [2, 1] to [4, 3]. The .NET reference now also verifies a two-input Add merge: 20/20 tests passed at its cited code revision, including Sigmoid and Tanh activation checks.</p></article>
+      <article data-cinematic-beat="proof"><b>04 · Proof</b><p>The browser Dense + ReLU fixture resolves [2, 1] to [4, 3]. The .NET reference now verifies Softmax and a repeated joint-proposal workload: 25/25 tests passed at its cited exact code revision, including per-invocation trace correspondence and deterministic results.</p></article>
       <article data-cinematic-beat="handoff"><b>05 · Handoff</b><p>Take control of the fixture, inspect its evidence, and examine what remains outside the implementation.</p></article>
     </div>
     <div class="arrival-foot">
-      <div class="arrival-trust"><span>CPU reference · implemented</span><span>GPU backend · not selected</span><span>23 .NET tests · exact code checkpoint</span></div>
+      <div class="arrival-trust"><span>CPU reference · implemented</span><span>GPU backend · not selected</span><span>25 .NET tests · exact code checkpoint</span></div>
       <span class="arrival-brand">No sound required · reduced-motion ready</span>
     </div>
   </section>
@@ -107,6 +108,7 @@
       </div>
       <nav class="mastlinks" aria-label="Workshop navigation">
         <button class="quiet-link replay-arrival" id="replayArrival" type="button">Replay arrival</button>
+        <a class="quiet-link" href="./joint-proposal-bench.html">Joint Proposal Bench</a>
         <a class="quiet-link" href="https://trentbest.github.io/TheSingularityWorkshop.Workshop/">Workshop</a>
         <a class="quiet-link" href="https://github.com/TrentBest/StoryBuilder/issues/25">StoryBuilder coordination</a>
         <a class="quiet-link" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks">Source repository</a>
@@ -115,7 +117,7 @@
 
     <section class="statusbar" aria-label="Readiness and evidence">
       <div class="status"><div class="k">CPU reference evaluator</div><strong class="ok">IMPLEMENTED</strong></div>
-      <div class="status"><div class="k">.NET verification</div><strong class="ok">20 TESTS · PASSING</strong></div>
+      <div class="status"><div class="k">.NET verification</div><strong class="ok">25 TESTS · PASSING</strong></div>
       <div class="status"><div class="k">GPU backend</div><strong class="planned">NOT SELECTED</strong></div>
       <div class="status"><div class="k">Pages artifact</div><strong class="ok" id="pagesStatus">BUILD PROVENANCE LOADING</strong></div>
     </section>
@@ -174,11 +176,11 @@
               <article class="info"><h3>CPU reference</h3><p>Binary64 Input, Dense, ReLU, and element-wise Add operations; immutable parameter snapshots; finite-value checks; enforceable work/trace/time budgets.</p></article>
               <article class="info"><h3>Graph merge · AddNode</h3><p>Two equal-width inputs enter named left/right ports. [2, -3] + [3, -4] resolves to [5, -7], then ReLU yields [5, 0]. This is .NET conformance evidence, not execution by this browser fixture.</p></article>
               <article class="info"><h3>Execution trace</h3><p>Opt-in, bounded trace records captured from the same evaluation that produced the result.</p></article>
+              <article class="info"><h3>Repeated joint workload</h3><p>One immutable Dense → Tanh graph is evaluated independently for three synthetic joint-observation vectors. <a href="./joint-proposal-bench.html">Open the interactive bench</a>; the browser is a teaching fixture, while the .NET suite verifies deterministic repeated inference and trace correspondence.</p></article>
             </div>
           </section>
           <section class="tabpage" id="page-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
-            <div class="cards">
-              <article class="info"><div class="state">Verified · exact-head .NET CI</div><h3>CPU evaluator + graph merge</h3><p>The current code checkpoint passed 20/20 .NET 10 tests with zero build warnings and errors, including Sigmoid and Tanh activation behavior. Inspect <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/b7f8385688c72aeb7ab5d95e182bc69455ea0ca6">source revision</a> and <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737078429">exact workflow run</a>. The earlier 14-test evaluator baseline remains separately recorded in the <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556">original run</a>.</p></article>
+            <div class="cards">              <article class="info"><div class="state">Verified · exact-head .NET CI</div><h3>CPU evaluator + graph merge</h3><p>The exact .NET 10 workload checkpoint passed 25/25 tests with zero build warnings and errors, including repeated independent joint-proposal inference, deterministic results across invocation order, bounded Tanh proposals, and same-execution trace correspondence. Inspect <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/d165f01a03d255961a9fa757060e5748c2291b41">source revision</a> and <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47978729076">exact workflow run</a>. This fixture is synthetic and is not a learned policy or live controller.</p></article>
               <article class="info"><div class="state">Built · Pages CI</div><h3>Learning experience</h3><p>This site is assembled and validated by the repository Pages workflow. Its build provenance is shown below.</p><p id="buildIdentity">Reading build identity…</p></article>
               <article class="info"><div class="state future">Separate verification required</div><h3>Repository policy</h3><p>The current Sith Policy workflow is failing. A Pages artifact passing does not make branch policy green.</p></article>
             </div>
