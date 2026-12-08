@@ -50,3 +50,10 @@ The browser Dense + ReLU fixture is a teaching calculation. Its activation lens 
 - [StoryBuilder coordination issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 - [NeuralNetworks Pages experience notes](../PAGES_EXPERIENCE.md)
 - [Architecture and experiments guide](../Architecture/NEURAL_NETWORKS_THEORY_AND_EXPERIMENTS.md)
+
+
+## 3D Neural Computation Observatory
+
+A new browser destination, `neural-observatory.html`, presents the documented 2 → 2 Dense → ReLU fixture as an orbitable perspective graph. It supports pointer-drag orbit, wheel zoom, play/pause, adjustable propagation speed, deterministic stage stepping, reset, and an execution inspector that reveals input, Dense pre-activation, and ReLU output values as the signal advances. Its independent Node tests verify the reference fixture and input validation.
+
+This is a presentation-side fixture calculation, not a live .NET evaluator trace. The next architectural step is a versioned trace interchange format carrying model version, node/port identity, logical shape, element type, values or summaries, and explicit truncation metadata. The visualization should consume that evidence rather than reimplement neural semantics. The current browser renderer is a 3D perspective projection on canvas, not a GPU compute backend.
