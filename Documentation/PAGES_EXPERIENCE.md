@@ -74,3 +74,12 @@ StoryBuilder owns the shared destination register and is still validating the mi
 ## Audio and media boundary
 
 No audio asset, sound-authoring engine, or browser playback integration is currently part of this destination. CreatorNetwork's current role is optional creator-selected publication, provenance, and delivery of finalized media; its source does not implement music composition, audio editing, encoding, or playback. The proposed SingularitySFX implementation home is not yet an established repository/engine. Experiences owns authored instrument and cue intent; a future audio engine would own DSP/sample generation; the browser or application host owns user-initiated playback. Any later sound must preserve mute, volume, silent, reduced-motion, attribution, and rights boundaries. No CreatorNetwork runtime dependency is planned.
+
+
+## Neural Computation Observatory — 3D inspection
+
+The site now includes a dedicated [Neural Computation Observatory](../neural-observatory.html). Visitors can drag to orbit a perspective 3D rendering of the documented two-input / two-output Dense → ReLU fixture, zoom, pause or resume propagation, adjust flow speed, step between input / Dense / activation stages, and inspect the stage values. The fixture is the same hand-checkable `[2, 1] → [4, 3] → [4, 3]` example used by the .NET evaluator acceptance test.
+
+The browser module owns presentation and a small independently tested fixture calculation. It does not invoke the .NET assembly, capture a live .NET trace, or claim GPU execution. The Pages build explicitly copies the root-level Joint Proposal Bench and Observatory HTML plus their JavaScript assets into `_site`; source and artifact existence checks protect the routes from another packaging omission.
+
+The next visualization milestone is to consume serialized execution traces with stable model/node/port identity, so the hologram can visualize actual evaluator evidence rather than a duplicated teaching fixture. That requires a versioned trace interchange contract; it is not claimed by the current browser scene.
