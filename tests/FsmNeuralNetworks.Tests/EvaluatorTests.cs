@@ -317,4 +317,47 @@ public sealed class EvaluatorTests
             new Dictionary<string, IReadOnlyList<double>> { ["input"] = new double[] { 3 } }, Budget());
         Assert.Equal(new[] { 6d }, result.Outputs["dense.pre-activation"]);
     }
+    [Fact]
+    public void CapturesCallerInputOnceBeforeValidationAndEvaluation()
+    {
+        var graph = Fixture();
+        var changingInput = new EnumerationChangingReadOnlyList();
+
+        var result = new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input-0"] = changingInput },
+            Budget());
+
+        Assert.Equal(new[] { 4d, 3d }, result.Outputs["relu-0.values"]);
+    }
+
+    private sealed class EnumerationChangingReadOnlyList : IReadOnlyList<double>
+    {
+        private int _enumerationCount;
+
+        public int Count => 2;
+        public double this[int index] => index switch
+        {
+            0 => 2d,
+            1 => 1d,
+            _ => throw new ArgumentOutOfRangeException(nameof(index))
+        };
+
+        public IEnumerator<double> GetEnumerator()
+        {
+            _enumerationCount++;
+            if (_enumerationCount == 1)
+            {
+                yield return 2d;
+                yield return 1d;
+                yield break;
+            }
+
+            yield return 2d;
+            yield return double.NaN;
+        }
+
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+    }
+
 }
