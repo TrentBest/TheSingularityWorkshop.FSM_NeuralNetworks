@@ -173,7 +173,7 @@
           <section class="tabpage" id="page-architecture" role="tabpanel" aria-labelledby="tab-architecture">
             <div class="cards">
               <article class="info"><h3>Model semantics</h3><p>Validated DAG topology, stable node/port identities, tensors, parameters and numerical meaning.</p></article>
-              <article class="info"><h3>CPU reference</h3><p>Binary64 Input, Dense, ReLU, and element-wise Add operations; immutable parameter snapshots; finite-value checks; enforceable work/trace/time budgets.</p></article>
+              <article class="info"><h3>CPU reference</h3><p>Binary64 Input, Dense, ReLU, Sigmoid, Tanh, Softmax, and element-wise Add operations; immutable parameter snapshots; finite-value checks; enforceable work/trace/time budgets.</p></article>
               <article class="info"><h3>Graph merge · AddNode</h3><p>Two equal-width inputs enter named left/right ports. [2, -3] + [3, -4] resolves to [5, -7], then ReLU yields [5, 0]. This is .NET conformance evidence, not execution by this browser fixture.</p></article>
               <article class="info"><h3>Execution trace</h3><p>Opt-in, bounded trace records captured from the same evaluation that produced the result.</p></article>
               <article class="info"><h3>Repeated joint workload</h3><p>One immutable Dense → Tanh graph is evaluated independently for three synthetic joint-observation vectors. <a href="./joint-proposal-bench.html">Open the interactive bench</a>; the browser is a teaching fixture, while the .NET suite verifies deterministic repeated inference and trace correspondence.</p></article>
@@ -237,7 +237,7 @@
         byId("activationSigmoid").textContent = "[ " + activations.sigmoid.map(fmt).join(", ") + " ]";
         byId("activationTanh").textContent = "[ " + activations.tanh.map(fmt).join(", ") + " ]";
         byId("activationSoftmax").textContent = "[ " + evaluateSoftmax(result.dense).map(fmt).join(", ") + " ]";
-        byId("inputStatus").textContent = "Calculated from the fixed Dense parameters; activation lens compares three functions.";
+        byId("inputStatus").textContent = "Calculated from the fixed Dense parameters; activation lens compares four functions.";
       } catch {
         byId("inputStatus").textContent = "Inputs and intermediate values must remain finite.";
         byId("z1").textContent = byId("z2").textContent = byId("y").textContent = "—";
