@@ -20,6 +20,7 @@ export function evaluateFixture(input = FIXTURE.input) {
   });
 }
 
+if (typeof document !== "undefined") {
 const $ = id => document.getElementById(id);
 const canvas = $("network");
 if (canvas) {
@@ -88,4 +89,5 @@ if (canvas) {
   canvas.addEventListener("wheel",e=>{e.preventDefault();state.zoom=clamp(state.zoom-e.deltaY*.001,.55,1.8);},{passive:false});
   if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>{}).observe(canvas);
   requestAnimationFrame(draw);
+}
 }
