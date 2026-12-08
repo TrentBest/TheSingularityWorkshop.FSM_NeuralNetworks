@@ -1,6 +1,6 @@
 export const FIXTURE = Object.freeze({
   input: Object.freeze([2, 1]),
-  weights: Object.freeze([[2, 1], [-1, 3]]),
+  weights: Object.freeze([Object.freeze([2, 1]), Object.freeze([-1, 3])]),
   bias: Object.freeze([-1, 2]),
   dense: Object.freeze([4, 3]),
   output: Object.freeze([4, 3])
