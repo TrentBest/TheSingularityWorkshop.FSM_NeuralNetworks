@@ -52,6 +52,8 @@ jobs:
           test -s Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md
           test -s Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md
           grep -F 'FSM_Execution' README.md
+          grep -F 'evaluator-owned input snapshots' README.md
+          grep -F 'Caller-owned input vectors are copied once' Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
           if grep -R -n -E 'Foundry|FSM_Foundry' README.md Documentation/Architecture; then echo 'Legacy execution-owner terminology remains.'; exit 1; fi
           grep -F 'data-opening-cinematic="true"' index.html
           grep -F 'data-cinematic-beat="arrival"' index.html
