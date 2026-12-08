@@ -38,9 +38,13 @@ jobs:
         run: |
           set -euo pipefail
           test -s index.html
+          test -s joint-proposal-bench.html
+          test -s neural-observatory.html
           test -s assets/neural-network-lesson.mjs
           test -s tests/neural-network-lesson.test.mjs
-          node --test tests/neural-network-lesson.test.mjs
+          test -s assets/neural-observatory.mjs
+          test -s tests/neural-observatory.test.mjs
+          node --test tests/neural-network-lesson.test.mjs tests/neural-observatory.test.mjs
           test -s README.md
           test -s Documentation/PAGES_EXPERIENCE.md
           test -s Documentation/Architecture/ARCHITECTURE.md
@@ -79,7 +83,10 @@ jobs:
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
           cp index.html _site/index.html
+          cp joint-proposal-bench.html _site/joint-proposal-bench.html
+          cp neural-observatory.html _site/neural-observatory.html
           cp assets/neural-network-lesson.mjs _site/assets/neural-network-lesson.mjs
+          cp assets/neural-observatory.mjs _site/assets/neural-observatory.mjs
           cp -R Documentation _site/Documentation
           python3 - <<'PY'
           import json
@@ -104,7 +111,12 @@ jobs:
           PY
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/joint-proposal-bench.html
+          test -s _site/neural-observatory.html
+          test -s _site/assets/neural-observatory.mjs
           grep -F 'data-opening-cinematic="true"' _site/index.html
+          grep -F 'Orbit the computation.' _site/neural-observatory.html
+          grep -F 'joint-proposal-bench.html' _site/index.html
           grep -F 'data-cinematic-beat="arrival"' _site/index.html
           grep -F 'data-cinematic-beat="purpose"' _site/index.html
           grep -F 'data-cinematic-beat="composition"' _site/index.html
