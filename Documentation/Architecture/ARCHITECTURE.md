@@ -1,7 +1,7 @@
 # NeuralNetworks Architecture
 
-**Status:** Proposed  
-**Scope:** Initial domain architecture and implementation boundaries  
+**Status:** Accepted CPU-inference baseline; future extensions remain proposed  
+**Scope:** Domain ownership, current reference implementation, and extension boundaries  
 **Branch policy:** Active work on `development`; preserve `master`  
 **Publication:** No NuGet publication is authorized by this document.
 
@@ -58,7 +58,7 @@ The architecture must not confuse neural computation with autonomous agency, phy
 
 ## 4. Conceptual model
 
-The initial model vocabulary should distinguish these concepts without committing prematurely to concrete public types:
+The domain vocabulary remains broader than the current public API. The implemented reference slice maps the core concepts as follows:
 
 - **Tensor:** a shaped collection of numerical values with a defined element type and layout.
 - **Operation:** a mathematical transformation over one or more tensors.
@@ -71,7 +71,7 @@ The initial model vocabulary should distinguish these concepts without committin
 - **Backend:** an implementation capable of executing a declared set of operations and data types.
 - **Training session:** a later workflow that evaluates a model against data, computes an objective and gradients, and updates parameters under an explicit optimization policy.
 
-This vocabulary is conceptual. The first implementation should validate the smallest useful subset rather than implement every concept at once.
+The current public implementation consists of NeuralGraph, NeuralNode and its supported operation types, NeuralEdge, EvaluationBudget, CpuReferenceEvaluator, EvaluationResult, NodeTrace, and the versioned ExecutionTraceSerializer. The graph exposes its validated topology; Dense parameter arrays are defensively copied and remain encapsulated. There is not yet a public training-session, general tensor-storage, model-import, backend-selection, or accelerator API. The concepts above describe the domain, not a claim that each has a complete public type.
 
 ## 5. Tensor and numerical contracts
 
@@ -290,20 +290,20 @@ Benchmarks must separate:
 
 Record workload shape, batch size, precision, backend, device, software/runtime version, warm-up policy, and measurement method. Compare against the CPU reference using equivalent workloads. Do not claim acceleration from kernel time alone when end-to-end transfer and dispatch dominate.
 
-## 14. Proposed implementation milestones
+## 14. Implementation status and remaining milestones
 
-| Milestone | Deliverable | Exit condition |
+| Milestone | Status | Evidence / remaining gate |
 |---|---|---|
-| A. Contract review | Approved tensor, model, execution, and backend boundaries | Open design decisions recorded; no vendor lock-in |
-| B. CPU correctness | Minimal tensor operations and fixed feed-forward inference | Deterministic tests pass; 2-input / 2-output example is inspectable |
-| C. Execution diagnostics | Backend identity, capability reporting, optional trace | Trace reflects actual execution; unsupported paths are explicit |
-| D. GPU reconnaissance | Hardware/runtime assessment and backend proposal | Chosen target justified by supported environments and measured constraints |
-| E. First accelerator | One backend implementation | Conformance tests pass; transfers and dispatch are measured |
-| F. Hermit experiment | Bounded model inspection and evaluation capability | Hermit can invoke and inspect inference without gaining action authority |
-| G. Learning foundation | Loss, gradients, optimizer contracts and a small example | Training is separately tested and documented |
-| H. Embodied experiment | Controlled Gestures/Physics integration | Repeatable experiment with measurable outcomes |
+| A. MVP contract review | **Complete for the CPU reference profile** | Accepted MVP decisions and rank-1 tensor/batch contract define graph, numerical, snapshot, budget, and trace semantics. |
+| B. CPU correctness | **Implemented** | .NET 10 reference DAG supports Input, Dense, ReLU, Sigmoid, Tanh, Softmax, and Add. Hand-checkable fixtures and validation, numerical-stability, budget, cancellation, and trace tests run in CI. |
+| C. Execution diagnostics | **Implemented for CPU reference** | Opt-in bounded traces use the versioned fsm-neuralnetworks.execution-trace.v1 interchange. Pages builds generate and validate actual evaluator snapshots, including the multi-workload gallery. |
+| D. GPU reconnaissance | **Not started / evidence required** | Establish target hardware, operating systems, deployment constraints, candidate APIs, and maintenance/licensing trade-offs before selecting a backend. |
+| E. First accelerator | **Not implemented** | Requires a named backend, explicit capability/fallback semantics, conformance tests, and end-to-end transfer/dispatch measurements. |
+| F. Hermit experiment | **Not integrated** | Hermit remains the intended consumer and authority owner. A source-backed request/provider seam and bounded consumer contract are required first. |
+| G. Learning foundation | **Not implemented** | Losses, gradients, optimizers, training/evaluation modes, checkpoints, and reproducibility need a separate accepted contract. |
+| H. Embodied experiment | **Synthetic workload only** | Repeated Dense → Tanh proposals are deterministic CPU fixtures, not a learned policy, Gestures contract, live rig, or Physics outcome experiment. |
 
-Milestones are proposed sequencing, not claims that implementation exists.
+The status labels above describe the current development implementation. A green test or Pages artifact does not authorize deployment, package publication, or a master update.
 
 ## 15. Open decisions requiring evidence
 
@@ -311,9 +311,13 @@ The following should remain open until a focused investigation resolves them:
 
 - Target operating systems, hardware, and minimum GPU capability.
 - Backend candidates and their deployment/licensing implications.
-- Tensor element types and precision policy for the first implementation.
-- Tensor layout and ownership model.
-- Whether graph construction is static, dynamic, or initially restricted to a simple feed-forward topology.
+- Target operating systems, hardware, and minimum accelerator capability.
+- Backend candidates and their deployment/licensing/maintenance implications.
+- Accelerator precision, accumulation order, and measured cross-backend tolerances.
+- Physical storage, layout/stride, host/device transfer, and asynchronous completion contracts.
+- Backend compilation/caching and resource ownership.
+- The minimum Hermit consumer/provider contract and how host policy supplies enforceable neural budgets.
+- Whether generalized tensor ranks, batch dimensions, broadcasting, or arbitrary-axis operations are justified by a measured workload.
 - Required determinism guarantees and acceptable cross-device tolerances.
 - Whether backend compilation/caching is needed for the first accelerator.
 - The minimum Hermit capability contract and resource limits.
@@ -332,18 +336,16 @@ Each decision should record alternatives, evidence, trade-offs, and the reason f
 
 ## 17. Definition of architectural readiness
 
-The architecture is ready to move into the first implementation when:
+**CPU inference baseline: achieved.** The accepted baseline is implemented and independently testable when:
 
-- Tensor, model, inference, and backend responsibilities are agreed.
-- CPU reference behavior can be specified with hand-checkable examples.
-- Backend capability and fallback behavior are explicit.
-- Memory ownership and synchronization responsibilities are understood.
-- The 2-input / 2-output example can be described end-to-end.
-- Hermit's first bounded integration surface is defined.
-- Test and benchmark methodology is agreed.
-- Unresolved decisions are recorded rather than hidden in implementation assumptions.
+- The stateless DAG and rank-1 numerical contracts are explicit.
+- CPU reference behavior has hand-checkable fixtures and operation/validation tests.
+- Inputs and model parameters are snapshotted for one consistent evaluation.
+- Finite graph/work/memory/time/trace budgets and cooperative cancellation are enforced.
+- Optional trace records come from the same execution that produces the result.
+- Browser experiences consume captured evidence or clearly label separate teaching calculations.
 
-This document is a proposal for review. It does not authorize publication or a change to `master`.
+**Broader GPU/runtime/training architecture: not yet implementation-ready.** Before those extensions begin, their resource ownership, provider interfaces, capability/fallback rules, precision/tolerance policy, state/reproducibility requirements, and consumer contracts must be resolved from real workloads. This document records the accepted baseline and proposed future direction; it does not authorize publication or a change to master.
 
 
 ## 10. Intentional network authoring direction
