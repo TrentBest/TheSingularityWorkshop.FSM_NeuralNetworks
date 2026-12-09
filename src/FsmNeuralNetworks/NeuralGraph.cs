@@ -240,12 +240,23 @@ public sealed class CpuReferenceEvaluator
         ArgumentNullException.ThrowIfNull(inputs);
         ArgumentNullException.ThrowIfNull(budget);
         budget.Validate();
+        var watch = Stopwatch.StartNew();
+
+        void CheckRequestBudget()
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (watch.Elapsed > budget.MaxDuration)
+                throw new NeuralBudgetExceededException("Evaluation request time budget exceeded.");
+        }
+
+        CheckRequestBudget();
         if (graph.Nodes.Count > budget.MaxNodes) throw new NeuralBudgetExceededException("Graph node budget exceeded.");
 
         long workOperations = 0;
         long parameterElements = 0;
         foreach (var node in graph.Nodes)
         {
+            CheckRequestBudget();
             var nodeWork = node switch
             {
                 DenseNode dense => checked((long)dense.InputWidth * dense.Width + dense.Width),
@@ -275,6 +286,7 @@ public sealed class CpuReferenceEvaluator
         long inputCount = 0;
         foreach (var node in inputNodes)
         {
+            CheckRequestBudget();
             if (!inputs.TryGetValue(node.Id, out var values) || values is null || values.Count != node.Width)
                 throw new NeuralValidationException($"Input '{node.Id}' is missing or has the wrong shape.");
             inputCount = checked(inputCount + node.Width);
@@ -284,19 +296,20 @@ public sealed class CpuReferenceEvaluator
         var inputSnapshots = new Dictionary<string, double[]>(StringComparer.Ordinal);
         foreach (var node in inputNodes)
         {
+            CheckRequestBudget();
             var source = inputs[node.Id];
             var snapshot = new double[node.Width];
             for (var i = 0; i < snapshot.Length; i++)
             {
+                if ((i & 255) == 0) CheckRequestBudget();
                 var value = source[i];
                 if (!double.IsFinite(value))
                     throw new NeuralValidationException($"Input '{node.Id}' contains a non-finite value.");
                 snapshot[i] = value;
             }
+            CheckRequestBudget();
             inputSnapshots.Add(node.Id, snapshot);
         }
-
-        var watch = Stopwatch.StartNew();
         var valuesByNode = new Dictionary<string, double[]>(StringComparer.Ordinal);
         var outputs = new Dictionary<string, double[]>(StringComparer.Ordinal);
         var trace = new List<NodeTrace>();

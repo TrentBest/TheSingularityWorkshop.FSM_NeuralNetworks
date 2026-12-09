@@ -332,6 +332,37 @@ public sealed class EvaluatorTests
     }
 
     [Fact]
+    public void CancellationIsObservedDuringInputSnapshotting()
+    {
+        using var cancellation = new CancellationTokenSource();
+        var input = new ObservedReadOnlyList(2048, onRead: index =>
+        {
+            if (index == 0) cancellation.Cancel();
+        });
+        var graph = new NeuralGraph("cancel-snapshot", [new InputNode("input", 2048)], []);
+
+        Assert.Throws<OperationCanceledException>(() => new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = input },
+            Budget() with { MaxInputElements = 4096, MaxIntermediateElements = 4096 },
+            cancellationToken: cancellation.Token));
+
+        Assert.Equal(1, input.ReadCount);
+    }
+
+    [Fact]
+    public void DurationBudgetIncludesCallerInputSnapshotting()
+    {
+        var input = new ObservedReadOnlyList(2, delay: TimeSpan.FromMilliseconds(15));
+        var graph = new NeuralGraph("slow-snapshot", [new InputNode("input", 2)], []);
+
+        Assert.Throws<NeuralBudgetExceededException>(() => new CpuReferenceEvaluator().Evaluate(
+            graph,
+            new Dictionary<string, IReadOnlyList<double>> { ["input"] = input },
+            Budget() with { MaxDuration = TimeSpan.FromMilliseconds(5) }));
+    }
+
+    [Fact]
     public void TraceRecordsExposeStableSequenceTypeAndLogicalShape()
     {
         var result = new CpuReferenceEvaluator().Evaluate(
@@ -387,6 +418,34 @@ public sealed class EvaluatorTests
             """;
 
         Assert.Throws<System.Text.Json.JsonException>(() => ExecutionTraceSerializer.Deserialize(json));
+    }
+
+    private sealed class ObservedReadOnlyList(
+        int count,
+        Action<int>? onRead = null,
+        TimeSpan delay = default) : IReadOnlyList<double>
+    {
+        public int ReadCount { get; private set; }
+        public int Count => count;
+
+        public double this[int index]
+        {
+            get
+            {
+                if ((uint)index >= (uint)count) throw new ArgumentOutOfRangeException(nameof(index));
+                ReadCount++;
+                if (delay > TimeSpan.Zero) Thread.Sleep(delay);
+                onRead?.Invoke(index);
+                return 1d;
+            }
+        }
+
+        public IEnumerator<double> GetEnumerator()
+        {
+            for (var i = 0; i < count; i++) yield return this[i];
+        }
+
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     }
 
     private sealed class EnumerationChangingReadOnlyList : IReadOnlyList<double>
