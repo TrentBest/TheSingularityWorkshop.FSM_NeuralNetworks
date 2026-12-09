@@ -105,14 +105,16 @@ NeuralNetworks supplies bounded computation and evidence. Hermit continues to ow
 
 ## 6. Trace contract
 
-**Disposition: Decided.**
+**Disposition: Decided; versioned CPU-reference interchange implemented.**
 
-- Each trace record identifies the model version, stable node identity, output-port identity, element type, and logical shape.
+- Each in-memory trace record identifies its zero-based sequence in deterministic topological execution order, model version, stable node identity, output-port identity, element type (float64), logical shape ([width]), and captured values.
 - A trace is captured from the same execution that produced the inference result; it is not recomputed by a separate visualization path.
-- Trace capture is opt-in.
-- Trace modes may include full values, summaries, or sampled values, but the selected mode is explicit in the request/result.
-- Trace collection is bounded by the request's trace budget. Exceeding the budget must produce an explicit truncation/status indication, never unbounded allocation.
-- The MVP educational fixture uses full values because its tensors are deliberately tiny.
+- Trace capture is opt-in. When disabled, no trace records are retained.
+- Trace collection is bounded by both maximum record count and maximum captured element count. Exceeding either limit sets an explicit truncated flag; inference continues without unbounded trace allocation.
+- ExecutionTraceDocument exports a portable JSON snapshot using schema identifier fsm-neuralnetworks.execution-trace.v1. The document records schema version, model version, evaluator identity (cpu-reference), element type, truncation state, and ordered records. Each record carries sequence, node ID, output port, element type, logical shape, and values.
+- ExecutionTraceSerializer.Serialize creates the versioned document from one EvaluationResult; Deserialize accepts the current schema version and rejects unknown versions. Exported records own copies of shape/value data and are independent of evaluator buffers.
+- The current interchange profile is intentionally rank-1 binary64 only. It does not claim arbitrary tensor ranks, batch axes, backend/device portability, timings, or GPU execution metadata.
+- The MVP educational fixture uses full values because its tensors are deliberately tiny. Larger future traces may introduce explicit summary/sampling modes under a separately versioned contract.
 - Trace data is evidence about computation, not a second source of model semantics.
 
 ## 7. MVP acceptance fixture
