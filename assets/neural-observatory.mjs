@@ -23,7 +23,8 @@ export function evaluateFixture(input = FIXTURE.input) {
 export function fixtureFromTraceDocument(document) {
   if (!document || document.schemaVersion !== "fsm-neuralnetworks.execution-trace.v1" ||
       document.evaluatorId !== "cpu-reference" || document.elementType !== "float64" ||
-      !Array.isArray(document.records)) {
+      typeof document.modelVersion !== "string" || !document.modelVersion.trim() ||
+      document.truncated !== false || !Array.isArray(document.records)) {
     throw new RangeError("Unsupported or malformed CPU reference trace document.");
   }
 
