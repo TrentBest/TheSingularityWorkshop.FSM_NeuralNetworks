@@ -331,6 +331,64 @@ public sealed class EvaluatorTests
         Assert.Equal(new[] { 4d, 3d }, result.Outputs["relu-0.values"]);
     }
 
+    [Fact]
+    public void TraceRecordsExposeStableSequenceTypeAndLogicalShape()
+    {
+        var result = new CpuReferenceEvaluator().Evaluate(
+            Fixture(),
+            new Dictionary<string, IReadOnlyList<double>> { ["input-0"] = new double[] { 2d, 1d } },
+            Budget(),
+            captureTrace: true);
+
+        Assert.Equal(new[] { 0, 1, 2 }, result.Trace.Select(record => record.Sequence));
+        Assert.All(result.Trace, record =>
+        {
+            Assert.Equal("float64", record.ElementType);
+            Assert.Equal(new[] { record.Width }, record.Shape);
+        });
+        Assert.Equal(new[] { "input-0", "dense-0", "relu-0" }, result.Trace.Select(record => record.NodeId));
+    }
+
+    [Fact]
+    public void ExecutionTraceRoundTripsAsVersionedCpuReferenceEvidence()
+    {
+        var result = new CpuReferenceEvaluator().Evaluate(
+            Fixture(),
+            new Dictionary<string, IReadOnlyList<double>> { ["input-0"] = new double[] { 2d, 1d } },
+            Budget(trace: 2, traceElements: 4),
+            captureTrace: true);
+
+        var json = ExecutionTraceSerializer.Serialize(result);
+        var document = ExecutionTraceSerializer.Deserialize(json);
+
+        Assert.Equal(ExecutionTraceDocument.CurrentSchemaVersion, document.SchemaVersion);
+        Assert.Equal("fixture-v1", document.ModelVersion);
+        Assert.Equal("cpu-reference", document.EvaluatorId);
+        Assert.Equal("float64", document.ElementType);
+        Assert.True(document.Truncated);
+        Assert.Equal(new[] { 0, 1 }, document.Records.Select(record => record.Sequence));
+        Assert.Equal(new[] { 2 }, document.Records[0].Shape);
+        Assert.Equal(new[] { 4d, 3d }, document.Records[1].Values);
+        Assert.Equal("pre-activation", document.Records[1].OutputPort);
+    }
+
+    [Fact]
+    public void ExecutionTraceRejectsUnsupportedSchemaVersions()
+    {
+        const string json = """
+            {
+              "schemaVersion": "fsm-neuralnetworks.execution-trace.v999",
+              "modelVersion": "fixture-v1",
+              "evaluatorId": "cpu-reference",
+              "elementType": "float64",
+              "truncated": false,
+              "records": []
+            }
+            """;
+
+        Assert.Throws<System.Text.Json.JsonException>(() => ExecutionTraceSerializer.Deserialize(json));
+    }
+
     private sealed class EnumerationChangingReadOnlyList : IReadOnlyList<double>
     {
         private int _enumerationCount;
