@@ -349,3 +349,12 @@ This document is a proposal for review. It does not authorize publication or a c
 ## 10. Intentional network authoring direction
 
 The proposed [Intentional Network Authoring Contract](INTENTIONAL_NETWORK_AUTHORING.md) explores a change-driven creation workflow in which a person specifies objectives, hard invariants, soft priorities, examples, counterexamples, and resource limits. An LLM may propose a candidate graph and explain its changes; it cannot certify correctness or bypass graph validation, deterministic CPU evaluation, acceptance suites, and human approval. Exact finite Boolean transformations should use explicit logic operations rather than an approximate neural model. This remains a proposal: no Boolean/XNOR nodes, LLM authoring API, or automatic model mutation are implemented by the current evaluator.
+
+
+## 15. Versioned execution-trace interchange
+
+The CPU reference evaluator exposes opt-in trace records from the same execution that produces the inference result. The current in-memory record includes a zero-based sequence in deterministic topological order, stable node/output-port identity, binary64 element type, rank-1 logical shape, and a defensive copy of values.
+
+The implemented JSON interchange is fsm-neuralnetworks.execution-trace.v1. Its document identifies the model version, the actual evaluator (cpu-reference), the document element type, ordered records, and whether trace collection was truncated by its record or element budget. ExecutionTraceSerializer exports an EvaluationResult and imports only the supported schema version. This is a portable CPU-reference evidence format, not a claim of a GPU backend, arbitrary-rank tensor support, or a live connection to the browser Observatory.
+
+A future backend must declare its own evaluator identity and conformance semantics before it can emit this interchange. Changes to rank, element types, sampling modes, or backend metadata require an explicit schema evolution rather than silently reinterpreting v1.
