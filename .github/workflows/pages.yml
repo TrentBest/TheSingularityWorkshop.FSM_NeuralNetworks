@@ -49,6 +49,10 @@ jobs:
           test -s Documentation/PAGES_EXPERIENCE.md
           test -s Documentation/Architecture/ARCHITECTURE.md
           test -s Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
+          test -s src/FsmNeuralNetworks/ExecutionTrace.cs
+          grep -F 'fsm-neuralnetworks.execution-trace.v1' README.md
+          grep -F 'versioned CPU-reference interchange implemented' Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
+          grep -F 'does not yet load an exported trace file' Documentation/PAGES_EXPERIENCE.md
           test -s Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md
           test -s Documentation/Architecture/WORKSHOP_RUNTIME_INTEGRATION.md
           grep -F 'FSM_Execution' README.md
