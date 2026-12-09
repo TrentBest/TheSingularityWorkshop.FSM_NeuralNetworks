@@ -191,7 +191,19 @@ public sealed record EvaluationBudget(
     }
 }
 
-public sealed record NodeTrace(string ModelVersion, string NodeId, string OutputPort, int Width, IReadOnlyList<double> Values);
+public sealed record NodeTrace(string ModelVersion, string NodeId, string OutputPort, int Width, IReadOnlyList<double> Values)
+{
+    public const string Binary64ElementType = "float64";
+
+    /// <summary>Zero-based position in the evaluator's deterministic topological execution order.</summary>
+    public int Sequence { get; init; }
+
+    /// <summary>The CPU MVP emits only IEEE 754 binary64 values.</summary>
+    public string ElementType => Binary64ElementType;
+
+    /// <summary>Current graph values are rank-1 vectors with shape [Width].</summary>
+    public IReadOnlyList<int> Shape => Array.AsReadOnly(new[] { Width });
+}
 
 public sealed class EvaluationResult
 {
@@ -475,7 +487,7 @@ public sealed class CpuReferenceEvaluator
             {
                 if (trace.Count < budget.MaxTraceRecords && traceElements + result.Length <= budget.MaxTraceElements)
                 {
-                    trace.Add(new NodeTrace(graph.ModelVersion, node.Id, node.OutputPort, node.Width, Array.AsReadOnly((double[])result.Clone())));
+                    trace.Add(new NodeTrace(graph.ModelVersion, node.Id, node.OutputPort, node.Width, Array.AsReadOnly((double[])result.Clone())) { Sequence = trace.Count });
                     traceElements += result.Length;
                 }
                 else
