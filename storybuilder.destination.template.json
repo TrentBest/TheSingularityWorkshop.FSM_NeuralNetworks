@@ -1,0 +1,139 @@
+{
+  "schema": "storybuilder.destination.v1",
+  "destinationId": "neural-computation-lab",
+  "repository": "TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks",
+  "sourceRevision": "__BUILD_SOURCE_SHA__",
+  "purpose": "An inspectable instrument for bounded neural computation: explore a small model, inspect actual CPU-reference traces, and understand the boundaries between neural computation and the Workshop systems around it.",
+  "readiness": "partial",
+  "canonicalRoute": null,
+  "ownership": {
+    "owns": [
+      "Neural model topology and validation",
+      "Rank-1 binary64 numerical semantics",
+      "Bounded stateless CPU-reference inference",
+      "Optional execution traces from the evaluated graph",
+      "NeuralNetworks-owned teaching and evidence surfaces"
+    ],
+    "doesNotOwn": [
+      "Goals, permissions, planning, or action authority",
+      "Embodiment, skeletal topology, or movement execution",
+      "Physical outcomes or environment simulation",
+      "Workflow lifecycle, host scheduling, or composition",
+      "GPU execution, training, recurrence, or live consumer integration until implemented"
+    ]
+  },
+  "beats": [
+    {
+      "order": 1,
+      "id": "arrival",
+      "title": "Signal to computation",
+      "asset": "index.html",
+      "description": "A repository-specific opening introduces the Neural Computation Lab and offers skip/replay."
+    },
+    {
+      "order": 2,
+      "id": "purpose",
+      "title": "Bounded neural inference",
+      "asset": "index.html",
+      "description": "Explain what the neural domain owns and distinguish inference from agency, training, and physical control."
+    },
+    {
+      "order": 3,
+      "id": "composition",
+      "title": "The Workshop neighborhood",
+      "asset": "index.html",
+      "description": "Show NeuralNetworks, FSM_COS, FSM_Execution, and Hermit as distinct owners; links do not imply runtime integration."
+    },
+    {
+      "order": 4,
+      "id": "proof",
+      "title": "Inspect the computation",
+      "assets": [
+        "neural-observatory.html",
+        "trace-gallery.html",
+        "joint-proposal-bench.html"
+      ],
+      "description": "Explore the 3D CPU-reference trace, three independent synthetic workload traces, and a clearly labelled browser teaching instrument."
+    },
+    {
+      "order": 5,
+      "id": "handoff",
+      "title": "Carry the signal onward",
+      "asset": "index.html",
+      "description": "Provide return paths to the Archive and Workshop plus direct source and architecture evidence."
+    }
+  ],
+  "proof": [
+    {
+      "claim": "Bounded stateless CPU-reference DAG evaluator and operation suite are implemented.",
+      "classification": "implemented",
+      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/b88b618800f37405dfc64eb6793a9b6680ae2814"
+    },
+    {
+      "claim": "Exact source checkpoint passed 31/31 .NET tests with zero build warnings or errors.",
+      "classification": "verified",
+      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48256146391"
+    },
+    {
+      "claim": "Provenance-aware multi-workload trace gallery is included in a successful Pages artifact; deployment was skipped.",
+      "classification": "verified-artifact-only",
+      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48250794378"
+    },
+    {
+      "claim": "No GPU backend, training engine, recurrent evaluator, or live Hermit/Gestures/Physics integration is claimed.",
+      "classification": "boundary",
+      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Experience/EXPERIENCE_BRIEF.md"
+    }
+  ],
+  "interactionMode": "domain-specific-instrument",
+  "controls": [
+    {
+      "input": "Pointer drag and wheel",
+      "action": "Orbit and zoom the 3D Observatory graph."
+    },
+    {
+      "input": "Play, pause, step, and reset controls",
+      "action": "Inspect deterministic signal propagation through the displayed graph."
+    },
+    {
+      "input": "Keyboard navigation",
+      "action": "Operate navigation and labelled controls without requiring pointer input."
+    },
+    {
+      "input": "Skip and replay",
+      "action": "Enter the lab immediately or replay the opening sequence."
+    }
+  ],
+  "audio": {
+    "enabled": false,
+    "reason": "Audio is not required to understand or operate the lab; the experience remains complete in silent mode."
+  },
+  "accessibility": [
+    "Keyboard-reachable controls and visible focus",
+    "Skip and replay for the opening sequence",
+    "Reduced-motion behavior",
+    "Responsive layouts",
+    "Semantic status and evidence labels"
+  ],
+  "handoffs": [
+    {
+      "destinationId": "storybuilder-archive",
+      "name": "StoryBuilder Archive",
+      "url": "https://trentbest.github.io/StoryBuilder/",
+      "role": "Shared narrative continuity and destination index",
+      "verification": "unverified-live-route"
+    },
+    {
+      "destinationId": "workshop-front-door",
+      "name": "The Workshop — WebPage",
+      "url": "https://trentbest.github.io/WebPage/",
+      "role": "Workshop front door and browser-host journey",
+      "verification": "unverified-live-route"
+    }
+  ],
+  "limitations": [
+    "The canonical NeuralNetworks Pages route has not been independently observed after an authorized deployment.",
+    "The browser teaching calculator is not the .NET evaluator.",
+    "The joint proposal workload is synthetic repeated inference, not a learned controller or physical simulation."
+  ]
+}

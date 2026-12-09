@@ -51,6 +51,10 @@ jobs:
           test -s trace-gallery.html
           test -s assets/trace-gallery.mjs
           test -s tests/trace-gallery.test.mjs
+          test -s storybuilder.destination.template.json
+          test -s tools/build_destination_declaration.py
+          test -s tests/test_destination_declaration.py
+          python3 -m unittest tests/test_destination_declaration.py
           node --test tests/neural-network-lesson.test.mjs tests/neural-observatory.test.mjs tests/trace-gallery.test.mjs
           test -s README.md
           test -s Documentation/PAGES_EXPERIENCE.md
@@ -102,6 +106,16 @@ jobs:
           grep -F 'CreatorNetwork' Documentation/PAGES_EXPERIENCE.md
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
+          python3 tools/build_destination_declaration.py --source-revision "$GITHUB_SHA" --output "$PWD/_site/storybuilder.destination.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          declaration = json.loads(Path("_site/storybuilder.destination.json").read_text(encoding="utf-8"))
+          assert declaration["sourceRevision"] == os.environ["GITHUB_SHA"]
+          assert declaration["destinationId"] == "neural-computation-lab"
+          assert declaration["canonicalRoute"] is None
+          assert len(declaration["beats"]) == 5
+          PY
           dotnet run --project tools/FsmNeuralNetworks.TraceExporter/FsmNeuralNetworks.TraceExporter.csproj --configuration Release --no-launch-profile -- "$PWD/_site/assets/neural-execution-trace.json" "$PWD/_site/assets/neural-trace-gallery.json"
           test -s _site/assets/neural-execution-trace.json
           test -s _site/assets/neural-trace-gallery.json
@@ -142,6 +156,7 @@ jobs:
           test -s _site/joint-proposal-bench.html
           test -s _site/neural-observatory.html
           test -s _site/trace-gallery.html
+          test -s _site/storybuilder.destination.json
           test -s _site/assets/neural-observatory.mjs
           test -s _site/assets/trace-gallery.mjs
           grep -F 'data-opening-cinematic="true"' _site/index.html

@@ -17,6 +17,8 @@ GPU-first neural computation and educational experimentation for The Singularity
 
 **[Open the Joint Proposal Bench](https://trentbest.github.io/TheSingularityWorkshop.FSM_NeuralNetworks/joint-proposal-bench.html)** — inspect three independent synthetic joint-observation examples through one fixed Dense → Tanh graph. Adjust normalized inputs and observe bounded numerical proposals. This is a browser teaching instrument paired with a .NET repeated-inference conformance fixture; it is not a learned policy, batch evaluator, actuator command, rig integration, or physical simulation.
 
+The Pages artifact also includes a [StoryBuilder destination declaration template](storybuilder.destination.template.json), stamped at build time with the exact source SHA; handoff routes remain explicitly unverified until independently observed.
+
 See the [repository experience brief](Documentation/Experience/EXPERIENCE_BRIEF.md), [Pages experience contract](Documentation/PAGES_EXPERIENCE.md), [repeated joint-control workload contract](Documentation/Architecture/REPEATED_JOINT_CONTROL_WORKLOAD.md), StoryBuilder's [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md), its [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md), and the [NeuralNetworks coordination request](https://github.com/TrentBest/StoryBuilder/issues/25).
 
 ## 1. Purpose and status

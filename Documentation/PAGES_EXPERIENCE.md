@@ -92,3 +92,10 @@ The site includes a dedicated [CPU Trace Gallery](../trace-gallery.html). During
 The gallery validates each nested execution-trace document before display: schema version, evaluator identity, model version, binary64 element type, complete/non-truncated status, contiguous sequence, node identity, rank-1 shape, value count, and finite values. It renders captured records and supplied input observations; it does not re-run the graph in JavaScript. Each sample is a separate stateless evaluation against the same graph/parameter snapshot. The samples are synthetic conformance data, not rig telemetry, learned policy output, actuator commands, or physical outcomes.
 
 The Pages workflow runs the gallery's Node validation tests, generates both artifacts from the .NET exporter, validates the generated manifest, and copies the gallery route/assets into the assembled site. Artifact assembly remains distinct from the manually gated CiAi deployment path.
+
+
+## StoryBuilder destination declaration
+
+The Pages artifact emits `storybuilder.destination.json` from the checked-in `storybuilder.destination.template.json`. The build tool stamps the exact checked-out Git SHA into `sourceRevision`, validates the required declaration fields, and verifies the generated artifact before upload. The declaration records the five authored beats, domain ownership, evidence classifications, domain-specific instrument interaction, controls, accessibility, silent-mode behavior, and contextual handoffs.
+
+The declaration sets this repository's `canonicalRoute` to null: a successful artifact build is not a public deployment. The StoryBuilder Archive and WebPage front-door URLs are included as handoffs but marked `unverified-live-route` until their public routes are independently observed. This local declaration does not modify or replace StoryBuilder's shared destination register; StoryBuilder retains ownership of that register and the shared visitor journey.

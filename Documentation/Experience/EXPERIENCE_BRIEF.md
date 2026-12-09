@@ -1,59 +1,58 @@
 # NeuralNetworks — Repository Experience Brief
 
 **Visitor identity:** Neural Computation Lab  
-**Owning repository:** `TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks`  
-**Primary interaction mode:** domain-specific instrument panel / inspectable node graph  
-**Coordinator:** StoryBuilder  
-**Status:** partial; exact-head .NET tests and static Pages artifact verified, public deployment not verified
+**Owning repository:** TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks  
+**Primary interaction mode:** domain-specific instrument panel and inspectable node graph  
+**Coordinator:** StoryBuilder — [coordination issue #25](https://github.com/TrentBest/StoryBuilder/issues/25)  
+**Readiness:** partial; CPU inference and static Pages artifact are implemented and verified; public deployment and live route remain unverified
 
 ## Domain responsibility
 
-NeuralNetworks owns backend-neutral neural model semantics and bounded numerical inference. The current implementation is a stateless directed acyclic graph (DAG) evaluated by a deterministic binary64 CPU reference implementation. Its operation vocabulary is deliberately bounded: Input, Dense, ReLU, Sigmoid, Tanh, Softmax, and element-wise Add. Softmax is a max-shifted, three-pass vector normalization operation with explicit work accounting. Add enables explicit two-input graph merging; Sigmoid and Tanh extend the unary activation family.
+NeuralNetworks owns backend-neutral neural model semantics, graph validation, numerical operations, bounded inference, and computation evidence. The current reference implementation is a stateless DAG evaluated by a deterministic binary64 .NET 10 CPU reference evaluator. Its implemented operations are Input, Dense, ReLU, Sigmoid, Tanh, Softmax, and element-wise Add.
 
-The repository is GPU-first in architectural intent, not GPU-only. No accelerator backend or device-selection contract is implemented. The CPU reference is a correctness and portability path, not a claim of GPU performance.
+The architecture is GPU-first in intent, not GPU-only. No accelerator backend, device-selection contract, training engine, recurrent/stateful evaluator, or live consumer integration is implemented. The CPU reference is a correctness path, not a claim of GPU performance.
 
 ## Visitor journey
 
-The Pages experience is a compact Neural Computation Lab rather than a generic documentation landing page:
+The Pages destination is a compact lab instrument, not a generic documentation landing page:
 
-1. **Arrival:** two input signals enter a neural computation instrument.
-2. **Purpose:** explain bounded, inspectable inference and the separation between inference and training.
-3. **Composition:** show the intended Workshop neighborhood while preserving ownership: NeuralNetworks computes; FSM_COS composes; FSM_Execution owns workflow lifecycle; Hermit owns goals, permissions, and action authority.
-4. **Proof:** expose the browser Dense + ReLU teaching calculator, a static source-backed Add merge example, and exact-revision .NET evaluator evidence.
-5. **Handoff:** let visitors adjust the browser fixture and inspect architecture, evidence, and boundaries.
+1. **Arrival:** a signal-to-computation opening introduces the lab and offers skip/replay.
+2. **Purpose:** explain bounded, inspectable neural inference and distinguish computation from agency, embodiment, and physical outcomes.
+3. **Composition:** show the intended Workshop neighborhood while preserving ownership: NeuralNetworks computes; FSM_COS composes; FSM_Execution owns execution lifecycle/scheduling; Hermit owns goals, permissions, planning, and action authority.
+4. **Proof:** inspect the 3D Observatory's captured .NET CPU trace, compare named shoulder/elbow/finger CPU traces in the Trace Gallery, and explore the synthetic Joint Proposal Bench.
+5. **Handoff:** return to the StoryBuilder Archive or Workshop front door, or follow source and architecture evidence.
 
-The browser Dense + ReLU fixture is a teaching calculation. Its activation lens applies ReLU, Sigmoid, and Tanh, plus a max-shifted Softmax probability normalization, to the same pre-activation values so visitors can compare their shapes and outputs; this is separate JavaScript teaching code, not the .NET nodes. The notebook's Add merge example is static and sourced from the .NET conformance test. No browser element loads or invokes the .NET assembly. No GPU backend, Hermit, Gestures, or Physics integration is invoked.
+The browser Dense + ReLU calculator and activation lens are teaching calculations, not the .NET evaluator. The Observatory and Trace Gallery consume build-generated, versioned .NET trace artifacts; browser code validates and presents captured values rather than recomputing neural outputs. The Joint Proposal Bench is a browser teaching instrument paired with repeated-inference conformance tests; it is not a learned policy, batch evaluator, actuator command, rig integration, or physical simulation.
 
 ## Implemented and verified evidence
 
-- The .NET 10 library contains `NeuralGraph`, `InputNode`, `DenseNode`, `ReluNode`, `SigmoidNode`, `TanhNode`, `AddNode`, `EvaluationBudget`, `CpuReferenceEvaluator`, bounded results, and optional bounded execution traces.
-- The initial evaluator revision `efb2b9557c624484ab04e9e4c977e0b2a89c3956` passed its exact-revision build and 14 tests: [GitHub Actions run #45781809556](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556).
-- Code checkpoint `7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0` adds the deterministic joint-target proposal fixture and a separate input fan-out test. Exact-head .NET run [#13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702376961) passed **15/15 tests**, with zero warnings and errors. The joint-target fixture maps consumer-derived shoulder/elbow error values through a small Dense graph, checks repeatability and trace order, and demonstrates a consumer-side clamp. The fan-out test verifies one input can feed two independent operations and expose both outputs. Neither test simulates a physical arm, solves inverse kinematics, models torque/force, or controls a live rig.
-- Code checkpoint `fc8b3942555601a2380068a4537616a6e277182d` adds multi-input `AddNode` and its merge/validation tests: [exact-head .NET run #18](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594) passed **18/18 tests**, with zero build warnings and errors. `AddNode` requires same-width `left` and `right` inputs, produces `values`, rejects missing or shape-mismatched ports, and participates in finite work/memory/cancellation/trace budgets.
-- Code checkpoint `de30a272111ba6c1ea95f0ebcd6cd48b5efc8fb0` adds `SoftmaxNode` with max-shifted exponentiation and a three-pass work estimate: [exact-head .NET run #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47941888019) passed **23/23 tests**, with zero build warnings and errors. Tests verify uniform probabilities, extreme finite logits, normalization, trace consistency, and work-budget rejection.
-- The Pages artifact for code revision `fc8b3942555601a2380068a4537616a6e277182d` passed [run #75](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261915). The artifact was assembled and uploaded; its deployment job was skipped.
-- The Softmax browser teaching lens is independently implemented in JavaScript and covered by Node tests; it is not execution of the .NET node. The Softmax browser lens and Node tests passed [Pages run #121](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47942449823) at source revision `f4dca74c035d8f69f1b4260504f25dc66fd3c708`; the artifact was uploaded and deployment was skipped.
+- The .NET 10 library provides the stateless graph, supported operation nodes, finite evaluation budgets, immutable model-parameter snapshots, evaluator-owned input snapshots, bounded cancellation/deadline observation, results, and optional bounded execution traces.
+- The exact source checkpoint `b88b618800f37405dfc64eb6793a9b6680ae2814` passed [.NET workflow run #35](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48256146391): **31/31 tests**, zero warnings, zero errors. The two newest regression tests prove that cancellation is observed during caller-input capture and that the duration budget includes caller-input snapshotting.
+- The provenance-aware multi-workload gallery was added in [commit 91c10aa](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/91c10aa5c3994303f0fb2798c936bbfb595e78aa). [Pages artifact run #182](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48250794378) passed and packaged the Observatory trace, three independent joint-proposal traces, and gallery route. Deployment was skipped.
+- The Pages workflow records exact source/run provenance in build.json. The StoryBuilder destination declaration is generated into the Pages artifact with the exact checked-out source SHA; its handoff URLs are explicitly marked unverified until public-route observation.
 
-## Explicit boundaries
+## Technical and integration boundaries
 
-- No GPU backend, training/optimizer, recurrent/stateful evaluator, model zoo, or live Hermit controller is implemented. Sigmoid and Tanh are inference-only activations; Softmax normalizes one fixed-width vector and is not a batch-axis or tensor-axis API; gradients and backpropagation are not implemented.
-- No imported Unity armature or per-joint FSM array is claimed.
-- The joint-target proposal fixture is a conformance example for the existing evaluator, not a physical simulation or a complete embodied-control solution. Fan-out is supported and tested; `AddNode` supplies the current explicit two-input merge. Arbitrary multi-input operators, broadcasting, dynamic shapes, and recurrent execution are not implemented.
-- DataWarehouse remains the intended storage foundation; NeuralNetworks does not own a competing general-purpose memory manager.
-- StoryBuilder owns the shared roster, destination identity, and visitor continuity. NeuralNetworks owns its technical content, instrument metaphor, browser demonstration, and source evidence.
-- No public Pages deployment or canonical live route is verified. The CiAi deployment path remains manual and gated.
+- The graph is rank-1 vector inference only. Rank-2+ tensors, batches, broadcasting, arbitrary-axis operations, and recurrent/stateful execution are not implemented.
+- No GPU backend or accelerator performance claim exists.
+- No loss/gradient/backpropagation, optimizer, training session, model zoo, or model import API exists.
+- No live Hermit, Gestures, Physics, FSM_Execution provider, or FSM_COS RuntimeAssembly execution integration is claimed.
+- The synthetic joint workload is repeated independent inference using one immutable Dense → Tanh graph. It is not batched inference, a learned policy, or a Gestures-owned observation/action contract.
+- DataWarehouse remains the intended storage foundation; NeuralNetworks does not introduce a competing general-purpose memory manager.
+- StoryBuilder owns shared narrative continuity and the destination register. NeuralNetworks owns the instrument's technical claims, browser manifestation, and source evidence. A navigation link is not an integration.
+
+## Shared handoffs and publication
+
+- StoryBuilder Archive: https://trentbest.github.io/StoryBuilder/ (declared destination; live route not independently verified).
+- Workshop front door (WebPage): https://trentbest.github.io/WebPage/ (linked by the StoryBuilder Archive; live route not independently verified).
+- NeuralNetworks' own canonical public route remains unverified. Pages pushes build and upload an artifact; deployment remains available only through the explicit manual CiAi gate. No deployment, release, NuGet publication, merge, master update, or branch deletion is authorized by this brief.
 
 ## Coordination references
 
 - [StoryBuilder cinematic Pages contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
 - [StoryBuilder repository navigation contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md)
-- [StoryBuilder coordination issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
-- [NeuralNetworks Pages experience notes](../PAGES_EXPERIENCE.md)
-- [Architecture and experiments guide](../Architecture/NEURAL_NETWORKS_THEORY_AND_EXPERIMENTS.md)
-
-
-## 3D Neural Computation Observatory
-
-A new browser destination, `neural-observatory.html`, presents the documented 2 → 2 Dense → ReLU fixture as an orbitable perspective graph. It supports pointer-drag orbit, wheel zoom, play/pause, adjustable propagation speed, deterministic stage stepping, reset, and an execution inspector that reveals input, Dense pre-activation, and ReLU output values as the signal advances. Its independent Node tests verify the reference fixture and input validation.
-
-This is a presentation-side fixture calculation, not a live .NET evaluator trace. The next architectural step is a versioned trace interchange format carrying model version, node/port identity, logical shape, element type, values or summaries, and explicit truncation metadata. The visualization should consume that evidence rather than reimplement neural semantics. The current browser renderer is a 3D perspective projection on canvas, not a GPU compute backend.
+- [StoryBuilder coordination issue #25](https://github.com/TrentBest/StoryBuilder/issues/25)
+- [Pages experience contract](../PAGES_EXPERIENCE.md)
+- [Accepted MVP contract](../Architecture/MVP_CONTRACT_DECISIONS.md)
+- [Architecture and experiments guide](../Architecture/ARCHITECTURE.md)
+- [Repeated joint-control workload](../Architecture/REPEATED_JOINT_CONTROL_WORKLOAD.md)
