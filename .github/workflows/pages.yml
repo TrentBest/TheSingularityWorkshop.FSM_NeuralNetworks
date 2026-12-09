@@ -32,6 +32,10 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # pinned commit SHA
         with:
           node-version: 22
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5b # pinned commit SHA
+        with:
+          dotnet-version: 10.0.x
 
       - name: Verify the site and architecture documents
         shell: bash
@@ -50,6 +54,8 @@ jobs:
           test -s Documentation/Architecture/ARCHITECTURE.md
           test -s Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
           test -s src/FsmNeuralNetworks/ExecutionTrace.cs
+          test -s tools/FsmNeuralNetworks.TraceExporter/FsmNeuralNetworks.TraceExporter.csproj
+          test -s tools/FsmNeuralNetworks.TraceExporter/Program.cs
           grep -F 'fsm-neuralnetworks.execution-trace.v1' README.md
           grep -F 'versioned CPU-reference interchange implemented' Documentation/Architecture/MVP_CONTRACT_DECISIONS.md
           grep -F 'does not yet load an exported trace file' Documentation/PAGES_EXPERIENCE.md
@@ -88,6 +94,9 @@ jobs:
           grep -F 'CreatorNetwork' Documentation/PAGES_EXPERIENCE.md
           grep -F 'https://github.com/TrentBest/TheSingularityWorkshop.CiAi' .github/workflows/pages.yml
           mkdir -p _site/assets
+          dotnet run --project tools/FsmNeuralNetworks.TraceExporter/FsmNeuralNetworks.TraceExporter.csproj --configuration Release --no-launch-profile -- "$PWD/_site/assets/neural-execution-trace.json"
+          test -s _site/assets/neural-execution-trace.json
+          node --input-type=module -e 'import { readFile } from "node:fs/promises"; import { fixtureFromTraceDocument } from "./assets/neural-observatory.mjs"; const doc = JSON.parse(await readFile("_site/assets/neural-execution-trace.json", "utf8")); const fixture = fixtureFromTraceDocument(doc); if (fixture.modelVersion !== "observatory-fixture-v1" || fixture.input.join(",") !== "2,1" || fixture.output.join(",") !== "4,3") throw new Error("Exported CPU trace does not match the Observatory conformance fixture.");'
           cp index.html _site/index.html
           cp joint-proposal-bench.html _site/joint-proposal-bench.html
           cp neural-observatory.html _site/neural-observatory.html
