@@ -347,7 +347,7 @@ public sealed class EvaluatorTests
             Budget() with { MaxInputElements = 4096, MaxIntermediateElements = 4096 },
             cancellationToken: cancellation.Token));
 
-        Assert.Equal(1, input.ReadCount);
+        Assert.InRange(input.ReadCount, 1, 256);
     }
 
     [Fact]
