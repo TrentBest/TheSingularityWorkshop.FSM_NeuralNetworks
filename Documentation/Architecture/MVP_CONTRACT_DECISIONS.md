@@ -113,7 +113,7 @@ NeuralNetworks supplies bounded computation and evidence. Hermit continues to ow
 - Trace collection is bounded by both maximum record count and maximum captured element count. Exceeding either limit sets an explicit truncated flag; inference continues without unbounded trace allocation.
 - ExecutionTraceDocument exports a portable JSON snapshot using schema identifier fsm-neuralnetworks.execution-trace.v1. The document records schema version, model version, evaluator identity (cpu-reference), element type, truncation state, and ordered records. Each record carries sequence, node ID, output port, element type, logical shape, and values.
 - ExecutionTraceSerializer.Serialize creates the versioned document from one EvaluationResult; Deserialize accepts the current schema version and rejects unknown versions. Exported records own copies of shape/value data and are independent of evaluator buffers.
-- The current interchange profile is intentionally rank-1 binary64 only. It does not claim arbitrary tensor ranks, batch axes, backend/device portability, timings, or GPU execution metadata.
+- The current interchange profile is intentionally rank-1 binary64 only. It does not claim arbitrary tensor ranks, batch axes, backend/device portability, timings, or GPU execution metadata. The static Pages Observatory consumes a CPU-reference trace snapshot generated during the site build; it does not execute .NET in the browser or imply GPU execution.
 - The MVP educational fixture uses full values because its tensors are deliberately tiny. Larger future traces may introduce explicit summary/sampling modes under a separately versioned contract.
 - Trace data is evidence about computation, not a second source of model semantics.
 
