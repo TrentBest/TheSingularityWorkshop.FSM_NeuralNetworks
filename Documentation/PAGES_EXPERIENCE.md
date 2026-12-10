@@ -27,6 +27,16 @@ The .NET CPU reference evaluator is implemented. It supports Input, Dense, ReLU,
 
 The Pages workflow assembles `build.json` with repository, ref, exact source SHA, workflow run number, and run URL. The five-beat experience artifact passed for source revision `f17423715f6ac6cd43fbfc672556d976dc52a858` in [Pages run #47690866150](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47690866150); the deployment job was skipped. The page reads this artifact metadata and displays its source identity. A successful Pages build proves only that the static experience and its checks were assembled successfully.
 
+## Current exact-source verification checkpoint
+
+The current `development` source revision [`c7047bc1a511da053346b5140b96624dde268716`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/c7047bc1a511da053346b5140b96624dde268716) has the following independently recorded results:
+
+- [.NET run #35](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48256146391): 31/31 tests passed, zero build warnings and errors. This is the exact evaluator code checkpoint for the deadline/cancellation hardening.
+- [.NET run #36](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48257721691): 31/31 tests passed, zero build warnings and errors, on the later documentation/Pages checkpoint.
+- [Pages run #186](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48257722354): exact-source site validation and artifact assembly passed. The uploaded artifact includes `storybuilder.destination.json`, stamped with the same source SHA. The deploy job was skipped; no public deployment is claimed.
+
+Earlier run counts and source revisions above are historical checkpoints, not current totals. The current opening title is **FROM SIGNAL TO COMPUTATION**; the authored SVG illustrates the fixed `[2, 1] → Dense [4, 3] → ReLU [4, 3]` conformance fixture and is not a live .NET/GPU execution.
+
 The Sith Policy workflow is tracked separately. A Pages artifact passing does not imply repository branch policy is passing.
 
 ## Technical boundaries
