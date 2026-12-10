@@ -167,7 +167,7 @@ jobs:
           grep -F 'data-cinematic-beat="composition"' _site/index.html
           grep -F 'data-cinematic-beat="proof"' _site/index.html
           grep -F 'data-cinematic-beat="handoff"' _site/index.html
-          grep -F 'FROM INPUT TO INTELLIGENCE.' _site/index.html
+          grep -F 'FROM SIGNAL TO COMPUTATION.' _site/index.html
           grep -F 'data-jazz-hands="true"' _site/index.html
           grep -F 'JAZZ HANDS' _site/index.html
           test -s _site/build.json
