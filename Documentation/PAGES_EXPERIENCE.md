@@ -111,7 +111,7 @@ The Pages artifact emits `storybuilder.destination.json` from the checked-in `st
 The declaration sets this repository's `canonicalRoute` to null: a successful artifact build is not a public deployment. The StoryBuilder Archive and WebPage front-door URLs are included as handoffs but marked `unverified-live-route` until their public routes are independently observed. This local declaration does not modify or replace StoryBuilder's shared destination register; StoryBuilder retains ownership of that register and the shared visitor journey.
 
 
-## Current artifact and navigation checkpoint
+## Trace-gallery navigation acceptance checkpoint
 
 The exact-source [NeuralNetworks Pages run #195](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/48450592448) passed for source [`f536b958`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/f536b95859e0fdc34c3f15e3362837bef458f613). I inspected uploaded artifact `16356806094` (SHA-256 `dafba23752e6ad7f217cca155b7695a53a4fe3977816064e753a6b95ba17a038`). Its `build.json` and `storybuilder.destination.json` both carry the exact full source SHA. The artifact contains the Observatory CPU-reference trace, the three-entry `shoulder` / `elbow` / `finger` gallery manifest, and `trace-gallery.html` with its browser module.
 
