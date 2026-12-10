@@ -84,6 +84,7 @@ jobs:
           grep -F 'data-cinematic-beat="proof"' index.html
           grep -F 'data-cinematic-beat="handoff"' index.html
           grep -F 'FROM SIGNAL TO COMPUTATION.' index.html
+          grep -F 'href="./trace-gallery.html"' index.html
           grep -F 'id="enterLab"' index.html
           grep -F 'id="skipArrival"' index.html
           grep -F 'id="replayArrival"' index.html
@@ -168,6 +169,7 @@ jobs:
           grep -F 'data-cinematic-beat="proof"' _site/index.html
           grep -F 'data-cinematic-beat="handoff"' _site/index.html
           grep -F 'FROM SIGNAL TO COMPUTATION.' _site/index.html
+          grep -F 'href="./trace-gallery.html"' _site/index.html
           grep -F 'data-jazz-hands="true"' _site/index.html
           grep -F 'JAZZ HANDS' _site/index.html
           test -s _site/build.json
