@@ -83,7 +83,7 @@ jobs:
           grep -F 'data-cinematic-beat="composition"' index.html
           grep -F 'data-cinematic-beat="proof"' index.html
           grep -F 'data-cinematic-beat="handoff"' index.html
-          grep -F 'FROM INPUT TO INTELLIGENCE.' index.html
+          grep -F 'FROM SIGNAL TO COMPUTATION.' index.html
           grep -F 'id="enterLab"' index.html
           grep -F 'id="skipArrival"' index.html
           grep -F 'id="replayArrival"' index.html
