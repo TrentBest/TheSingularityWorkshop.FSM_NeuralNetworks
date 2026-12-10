@@ -71,6 +71,7 @@
         <div class="arrival-actions">
           <button class="arrival-enter" id="enterLab" type="button">Enter the lab <span aria-hidden="true">→</span></button>
           <a class="quiet-link" href="./joint-proposal-bench.html">Explore joint proposals</a>
+          <a class="quiet-link" href="./trace-gallery.html">Inspect CPU trace gallery</a>
           <a class="quiet-link" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/b88b618800f37405dfc64eb6793a9b6680ae2814">Inspect evaluator evidence</a>
         </div>
       </div>
@@ -109,6 +110,7 @@
       <nav class="mastlinks" aria-label="Workshop navigation">
         <button class="quiet-link replay-arrival" id="replayArrival" type="button">Replay arrival</button>
         <a class="quiet-link" href="./neural-observatory.html">3D Observatory</a>
+        <a class="quiet-link" href="./trace-gallery.html">CPU Trace Gallery</a>
         <a class="quiet-link" href="./joint-proposal-bench.html">Joint Proposal Bench</a>
         <a class="quiet-link" href="https://trentbest.github.io/TheSingularityWorkshop.Workshop/">Workshop</a>
         <a class="quiet-link" href="https://github.com/TrentBest/StoryBuilder/issues/25">StoryBuilder coordination</a>
@@ -177,7 +179,7 @@
               <article class="info"><h3>CPU reference</h3><p>Binary64 Input, Dense, ReLU, Sigmoid, Tanh, Softmax, and element-wise Add operations; immutable parameter snapshots; finite-value checks; enforceable work/trace/time budgets.</p></article>
               <article class="info"><h3>Graph merge · AddNode</h3><p>Two equal-width inputs enter named left/right ports. [2, -3] + [3, -4] resolves to [5, -7], then ReLU yields [5, 0]. This is .NET conformance evidence, not execution by this browser fixture.</p></article>
               <article class="info"><h3>Execution trace</h3><p>Opt-in, bounded trace records captured from the same evaluation that produced the result.</p></article>
-              <article class="info"><h3>Repeated joint workload</h3><p>One immutable Dense → Tanh graph is evaluated independently for three synthetic joint-observation vectors. <a href="./joint-proposal-bench.html">Open the interactive bench</a>; the browser is a teaching fixture, while the .NET suite verifies deterministic repeated inference and trace correspondence.</p></article>
+              <article class="info"><h3>Repeated joint workload</h3><p>One immutable Dense → Tanh graph is evaluated independently for three synthetic joint-observation vectors. Inspect the <a href="./trace-gallery.html">three captured CPU-reference traces</a> or <a href="./joint-proposal-bench.html">open the interactive bench</a>; the browser is a teaching fixture, while the .NET suite verifies deterministic repeated inference and trace correspondence.</p></article>
             </div>
           </section>
           <section class="tabpage" id="page-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
