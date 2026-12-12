@@ -89,6 +89,18 @@ The evaluator defines what an operation means. A backend/provider defines how th
 
 A FSM_Execution provider adapter is the likely integration seam, but its exact interface must be based on FSM_Execution's source-backed provider contracts and the RuntimeAssembly handoff work—not invented here.
 
+## GPU compute, CPU observation
+
+The intended execution topology is deliberately asymmetric:
+
+- **Compute path:** neural model parameters and intermediate tensors stay on the selected accelerator where practical; the provider executes the graph on the GPU.
+- **Observation path:** a bounded evidence stream is made available to CPU-side diagnostics and visualization. Visualize/Pages may animate or inspect captured values, but they do not re-run the model or force the model itself onto the CPU.
+- **Boundary:** device-to-host transfer is an explicit observation cost. Avoid a blocking readback after every operation merely to animate every node. Prefer bounded checkpoints/sampling and explicit synchronization policy; record what was omitted or truncated.
+- **Control plane:** FSM_Execution may eventually select/admit a provider based on resource availability, device affinity, memory capacity, and cancellation/lifecycle policy. It should not become a tensor engine or serialize tensor buffers into workflow JSON.
+- **Fallback:** CPU execution is valid as a reference or when explicitly allowed by the request/host policy. A GPU-required request must report unsupported/unavailable rather than silently execute on CPU.
+
+This is the target architecture, not current capability. The current production evaluator is the CPU reference implementation; no GPU provider, device-backed conformance test, or GPU execution claim is present yet. The GPU provider must first prove operation coverage, declared precision/tolerances, shape/type support, parameter and intermediate-memory ownership, synchronization, cancellation granularity, and CPU/GPU conformance. Only then can direct-GPU and FSM_Execution-managed-GPU paths be compared honestly.
+
 ## Consumers and optional integrations
 
 - **Hermit** may request bounded inference and inspect its result/trace. It retains all goals, permissions, planning, and action authority.
