@@ -110,3 +110,5 @@ This document records intended architecture, not completed integration. In parti
 - No training implementation or embodied Hermit experiment is claimed.
 
 The integration order is therefore: settle the NeuralNetworks MVP contracts; implement and test the small evaluator; verify the FSM_Execution provider and RuntimeAssembly seams against their upstream work; then add a narrow end-to-end composed execution proof. Keep the neural core independently testable throughout.
+
+The performance comparison is specified in [FSM_EXECUTION_PERFORMANCE_EXPERIMENT.md](FSM_EXECUTION_PERFORMANCE_EXPERIMENT.md). It separates direct evaluator cost, adapter cost, runtime orchestration, and eventual composition/host costs; no FSM_Execution performance advantage or penalty is claimed until that typed path exists and is measured.
