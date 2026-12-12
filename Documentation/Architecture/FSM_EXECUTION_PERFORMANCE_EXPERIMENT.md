@@ -60,7 +60,7 @@ Use the accepted repeated joint-control fixture as a deterministic workload. Pre
 ## Comparison paths
 
 1. **CPU reference baseline:** call `CpuReferenceEvaluator.Evaluate` directly. This is the numerical reference and must remain independently usable.\n2. **Direct GPU provider:** once implemented, invoke the GPU backend without FSM_Execution. This isolates accelerator benefit and device-transfer/observation cost from orchestration.
-3. **Adapter-only control:** once a real provider contract exists, invoke the same evaluator through the thinnest provider adapter without runtime scheduling. This isolates adapter and boundary cost.
+3. **Adapter-only control:** once a real provider contract exists, invoke the same selected backend through the thinnest provider adapter without runtime scheduling. This isolates adapter and boundary cost.
 4. **FSM_Execution-managed path:** submit the same neural work through the typed, supported execution contract. Keep tensor data in typed in-process memory; do not encode tensor payloads as bounded workflow JSON merely to cross a boundary.
 5. **End-to-end host path:** only after FSM_COS composition and FSM_Execution handoff are source-backed, include composition/admission/setup separately from steady-state inference.
 
