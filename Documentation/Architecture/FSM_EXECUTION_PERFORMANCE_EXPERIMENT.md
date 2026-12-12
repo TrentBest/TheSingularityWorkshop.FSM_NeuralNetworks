@@ -47,19 +47,22 @@ Use the same immutable graph, parameters, input fixtures, evaluation budget, run
 
 | Dimension | Cases |
 |---|---|
-| Graph size | tiny Dense + activation; medium multi-layer DAG; larger bounded DAG |\n| Backend | CPU reference; direct GPU provider; FSM_Execution-managed GPU provider (once available) |
+| Graph size | tiny Dense + activation; medium multi-layer DAG; larger bounded DAG |
+| Backend | CPU reference; direct GPU provider; FSM_Execution-managed GPU provider (once available) |
 | Repetition | one invocation; repeated independent calls; sustained repeated workload |
 | Concurrency | 1; several independent callers; saturation point |
 | Trace | disabled; enabled with bounded trace budget |
 | Cancellation | no cancellation; cancellation during queued/admitted work; cancellation during evaluation |
 | Warm state | cold setup measured separately; warmed steady-state |
-| Observation | disabled; compact checkpoints; bounded sampled values; full bounded trace (where supported) |\n| Outcome | p50/p95/p99 latency; throughput; allocated bytes/op; GC counts/bytes; peak retained memory; host↔device transfer bytes/time; synchronization time; device memory; cancellation-to-terminal latency |
+| Observation | disabled; compact checkpoints; bounded sampled values; full bounded trace (where supported) |
+| Outcome | p50/p95/p99 latency; throughput; allocated bytes/op; GC counts/bytes; peak retained memory; host↔device transfer bytes/time; synchronization time; device memory; cancellation-to-terminal latency |
 
 Use the accepted repeated joint-control fixture as a deterministic workload. Preserve its current semantics: each joint invocation is an independent rank-1 input to the same immutable model, not a fabricated batch tensor.
 
 ## Comparison paths
 
-1. **CPU reference baseline:** call `CpuReferenceEvaluator.Evaluate` directly. This is the numerical reference and must remain independently usable.\n2. **Direct GPU provider:** once implemented, invoke the GPU backend without FSM_Execution. This isolates accelerator benefit and device-transfer/observation cost from orchestration.
+1. **CPU reference baseline:** call `CpuReferenceEvaluator.Evaluate` directly. This is the numerical reference and must remain independently usable.
+2. **Direct GPU provider:** once implemented, invoke the GPU backend without FSM_Execution. This isolates accelerator benefit and device-transfer/observation cost from orchestration.
 3. **Adapter-only control:** once a real provider contract exists, invoke the same selected backend through the thinnest provider adapter without runtime scheduling. This isolates adapter and boundary cost.
 4. **FSM_Execution-managed path:** submit the same neural work through the typed, supported execution contract. Keep tensor data in typed in-process memory; do not encode tensor payloads as bounded workflow JSON merely to cross a boundary.
 5. **End-to-end host path:** only after FSM_COS composition and FSM_Execution handoff are source-backed, include composition/admission/setup separately from steady-state inference.
@@ -72,7 +75,8 @@ Report both end-to-end time and the component costs. Never subtract noisy measur
 - Do not invent a local runner, synthetic `Execute`/ `Tick` contract, or a parallel scheduler in NeuralNetworks.
 - Runtime scheduling must respect graph/work-unit dependencies. Priority must not reorder producer/consumer dependencies.
 - Keep numerical budgets in NeuralNetworks. FSM_Execution may supply host policy, but JSON context limits are not tensor, graph-work, intermediate-memory, or trace budgets.
-- Preserve the exact evaluator result and trace semantics across paths; compare within explicitly declared precision tolerances where CPU/GPU floating-point execution differs.\n- Measure neural compute separately from observation: trace-off is the primary throughput path, and trace-on must quantify host/device synchronization and transfer overhead. CPU rendering must consume captured evidence rather than trigger per-node device readback.
+- Preserve the exact evaluator result and trace semantics across paths; compare within explicitly declared precision tolerances where CPU/GPU floating-point execution differs.
+- Measure neural compute separately from observation: trace-off is the primary throughput path, and trace-on must quantify host/device synchronization and transfer overhead. CPU rendering must consume captured evidence rather than trigger per-node device readback.
 - Distinguish queue/admission delay, dispatch overhead, provider execution, synchronization, and cleanup.
 - Record CPU, OS, .NET runtime, power mode, hardware, commit SHAs, build configuration, warm-up, iteration counts, and benchmark tool/version.
 - Benchmark Release builds; include reproducible commands and raw results as artifacts.
