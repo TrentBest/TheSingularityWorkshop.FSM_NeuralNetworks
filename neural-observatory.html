@@ -14,7 +14,7 @@
 <body><main class="shell">
 <header class="top"><div><div class="eyebrow">The Singularity Workshop · neural computation observatory</div><h1>Orbit the computation.</h1><p>A real, inspectable 2 → 2 Dense → ReLU reference fixture, rendered as a holographic 3D graph.</p></div><nav class="links"><a href="./">Main Lab</a><a href="./joint-proposal-bench.html">Joint Proposal Bench</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks">Source</a></nav></header>
 <div class="grid"><section class="stage" aria-label="Three-dimensional neural network viewer">
-<div class="viewport"><canvas id="network" aria-label="Interactive three-dimensional neural network. Drag to orbit; scroll to zoom."></canvas><div class="hint">DRAG · ORBIT &nbsp; / &nbsp; SCROLL · ZOOM</div></div>
+<div class="viewport"><canvas id="network" tabindex="0" aria-label="Interactive three-dimensional neural network. Drag to orbit; scroll to zoom; focus and use arrow keys to orbit and plus or minus to zoom."></canvas><div class="hint">DRAG · ORBIT &nbsp; / &nbsp; SCROLL · ZOOM</div></div>
 <div class="controls"><button class="primary" id="play" type="button">Pause flow</button><button id="step" type="button">Step activation</button><button id="reset" type="button">Reset</button><button id="home" type="button">Reset camera</button><label class="speed">Flow speed <input id="speed" type="range" min="0.1" max="3" step="0.1" value="0.45"><output id="speedValue">0.45×</output></label></div>
 <div class="timeline" aria-live="polite"><div class="beat active" id="beat0">01 · INPUT<br>2 values enter</div><div class="beat" id="beat1">02 · DENSE<br>Weighted sums resolve</div><div class="beat" id="beat2">03 · ReLU<br>Output is revealed</div></div>
 </section>
