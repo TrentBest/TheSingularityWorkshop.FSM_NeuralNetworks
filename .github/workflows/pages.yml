@@ -47,6 +47,11 @@ jobs:
           test -s assets/neural-network-lesson.mjs
           test -s tests/neural-network-lesson.test.mjs
           test -s assets/neural-observatory.mjs
+          test -s assets/neural-observatory-webgl.mjs
+          node --check assets/neural-observatory-webgl.mjs
+          grep -F 'src="./assets/neural-observatory-webgl.mjs"' neural-observatory.html
+          grep -F 'getContext("webgl"' assets/neural-observatory-webgl.mjs
+          grep -F 'drawArrays(gl.LINES' assets/neural-observatory-webgl.mjs
           test -s tests/neural-observatory.test.mjs
           test -s trace-gallery.html
           test -s assets/trace-gallery.mjs
@@ -129,6 +134,7 @@ jobs:
           cp trace-gallery.html _site/trace-gallery.html
           cp assets/neural-network-lesson.mjs _site/assets/neural-network-lesson.mjs
           cp assets/neural-observatory.mjs _site/assets/neural-observatory.mjs
+          cp assets/neural-observatory-webgl.mjs _site/assets/neural-observatory-webgl.mjs
           cp assets/trace-gallery.mjs _site/assets/trace-gallery.mjs
           cp -R Documentation _site/Documentation
           python3 - <<'PY'
@@ -159,6 +165,7 @@ jobs:
           test -s _site/trace-gallery.html
           test -s _site/storybuilder.destination.json
           test -s _site/assets/neural-observatory.mjs
+          test -s _site/assets/neural-observatory-webgl.mjs
           test -s _site/assets/trace-gallery.mjs
           grep -F 'data-opening-cinematic="true"' _site/index.html
           grep -F 'Orbit the computation.' _site/neural-observatory.html
