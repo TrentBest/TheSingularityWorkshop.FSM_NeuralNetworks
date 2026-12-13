@@ -22,7 +22,7 @@ The Pages destination is a compact lab instrument, not a generic documentation l
 4. **Proof:** inspect the 3D Observatory's captured .NET CPU trace, compare named shoulder/elbow/finger CPU traces in the Trace Gallery, and explore the synthetic Joint Proposal Bench.
 5. **Handoff:** return to the StoryBuilder Archive or Workshop front door, or follow source and architecture evidence.
 
-The browser Dense + ReLU calculator and activation lens are teaching calculations, not the .NET evaluator. The Observatory and Trace Gallery consume build-generated, versioned .NET trace artifacts; browser code validates and presents captured values rather than recomputing neural outputs. The Joint Proposal Bench is a browser teaching instrument paired with repeated-inference conformance tests; it is not a learned policy, batch evaluator, actuator command, rig integration, or physical simulation.
+The browser Dense + ReLU calculator and activation lens are teaching calculations, not the .NET evaluator. The Observatory now renders its graph with WebGL and consumes a build-generated, versioned .NET CPU trace; WebGL is used for graphics only, not neural computation. The browser validates and presents captured values rather than recomputing neural outputs. The Trace Gallery likewise consumes build-generated CPU-reference evidence. The Joint Proposal Bench is a browser teaching instrument paired with repeated-inference conformance tests; it is not a learned policy, batch evaluator, actuator command, rig integration, or physical simulation.
 
 ## Implemented and verified evidence
 
