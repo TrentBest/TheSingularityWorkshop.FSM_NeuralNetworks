@@ -52,6 +52,8 @@ jobs:
           grep -F 'src="./assets/neural-observatory-webgl.mjs"' neural-observatory.html
           grep -F 'getContext("webgl"' assets/neural-observatory-webgl.mjs
           grep -F 'drawArrays(gl.LINES' assets/neural-observatory-webgl.mjs
+          grep -F 'canvas.addEventListener("keydown"' assets/neural-observatory-webgl.mjs
+          grep -F 'tabindex="0"' neural-observatory.html
           test -s tests/neural-observatory.test.mjs
           test -s tests/neural-observatory-webgl.test.mjs
           test -s trace-gallery.html
