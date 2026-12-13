@@ -5,7 +5,7 @@ const FIXTURE = Object.freeze({
   modelVersion: "browser-teaching-fixture"
 });
 
-function fixtureFromTraceDocument(document) {
+export function fixtureFromTraceDocument(document) {
   if (!document || document.schemaVersion !== "fsm-neuralnetworks.execution-trace.v1" ||
       document.evaluatorId !== "cpu-reference" || document.elementType !== "float64" ||
       typeof document.modelVersion !== "string" || !document.modelVersion.trim() ||
@@ -30,7 +30,7 @@ function fixtureFromTraceDocument(document) {
   return Object.freeze({ input: vectors[0], dense: vectors[1], output: vectors[2], modelVersion: document.modelVersion });
 }
 
-const canvas = document.getElementById("network");
+const canvas = typeof document !== "undefined" ? document.getElementById("network") : null;
 const $ = id => document.getElementById(id);
 if (canvas) {
   const gl = canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" });
