@@ -58,7 +58,7 @@ if (canvas) {
           vec2 p = gl_PointCoord - vec2(0.5);
           float d = length(p);
           if (d > 0.5) discard;
-          float halo = smoothstep(0.5, 0.18, d);
+          float halo = (1.0 - smoothstep(0.18, 0.5, d));
           gl_FragColor = vec4(mix(vColor * 0.42, vColor, halo), 1.0);
         } else {
           gl_FragColor = vec4(vColor, 0.88);
