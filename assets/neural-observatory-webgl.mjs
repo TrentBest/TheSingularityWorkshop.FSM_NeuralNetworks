@@ -194,6 +194,17 @@ if (canvas) {
       $("reset").addEventListener("click",()=>{state.progress=0;state.playing=false;});
       $("home").addEventListener("click",()=>{state.yaw=-0.48;state.pitch=0.16;state.zoom=1;});
       $("speed").addEventListener("input",event=>{state.speed=Number(event.target.value);$("speedValue").textContent=state.speed.toFixed(2)+"×";});
+      canvas.addEventListener("keydown",event=>{
+        const step=0.08;
+        if(event.key==="ArrowLeft")state.yaw-=step;
+        else if(event.key==="ArrowRight")state.yaw+=step;
+        else if(event.key==="ArrowUp")state.pitch=Math.max(-1.1,state.pitch-step);
+        else if(event.key==="ArrowDown")state.pitch=Math.min(1.1,state.pitch+step);
+        else if(event.key==="+"||event.key==="=")state.zoom=Math.min(1.65,state.zoom*1.08);
+        else if(event.key==="-")state.zoom=Math.max(0.65,state.zoom/1.08);
+        else return;
+        event.preventDefault();
+      });
       canvas.addEventListener("pointerdown",event=>{state.dragging=true;state.lastX=event.clientX;state.lastY=event.clientY;canvas.setPointerCapture(event.pointerId);});
       canvas.addEventListener("pointermove",event=>{if(!state.dragging)return;state.yaw+=(event.clientX-state.lastX)*0.008;state.pitch=Math.max(-1.1,Math.min(1.1,state.pitch+(event.clientY-state.lastY)*0.008));state.lastX=event.clientX;state.lastY=event.clientY;});
       canvas.addEventListener("pointerup",()=>{state.dragging=false;});
