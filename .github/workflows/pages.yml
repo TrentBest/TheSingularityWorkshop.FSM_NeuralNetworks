@@ -53,6 +53,7 @@ jobs:
           grep -F 'getContext("webgl"' assets/neural-observatory-webgl.mjs
           grep -F 'drawArrays(gl.LINES' assets/neural-observatory-webgl.mjs
           test -s tests/neural-observatory.test.mjs
+          test -s tests/neural-observatory-webgl.test.mjs
           test -s trace-gallery.html
           test -s assets/trace-gallery.mjs
           test -s tests/trace-gallery.test.mjs
@@ -60,7 +61,7 @@ jobs:
           test -s tools/build_destination_declaration.py
           test -s tests/test_destination_declaration.py
           python3 -m unittest tests/test_destination_declaration.py
-          node --test tests/neural-network-lesson.test.mjs tests/neural-observatory.test.mjs tests/trace-gallery.test.mjs
+          node --test tests/neural-network-lesson.test.mjs tests/neural-observatory.test.mjs tests/neural-observatory-webgl.test.mjs tests/trace-gallery.test.mjs
           test -s README.md
           test -s Documentation/PAGES_EXPERIENCE.md
           test -s Documentation/Architecture/ARCHITECTURE.md
